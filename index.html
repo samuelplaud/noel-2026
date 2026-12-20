@@ -38,6 +38,21 @@ header.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
 .badge{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.95rem}
 .hero-couple{flex:0 0 auto;display:flex;align-items:flex-end;gap:0}
 .hero-couple svg{width:150px;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+/* mini frise */
+.minifrise{flex:1 1 100%;overflow-x:auto;margin-top:10px;padding:4px 0 8px;scrollbar-width:none}
+.mf-track{position:relative;display:flex;min-width:760px;padding-top:20px}
+.mf-line{position:absolute;left:3.5%;right:3.5%;top:34px;height:8px;background:rgba(255,255,255,.25);border-radius:99px}
+.mf-fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,#fff 0 8px,#FCEBB6 8px 16px);transition:width 1s}
+.mf-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;font-family:Fredoka;font-weight:600;font-size:.85rem}
+.mf-step .dot{width:20px;height:20px;border-radius:50%;background:#C93F3F;border:3px solid rgba(255,255,255,.6);margin-bottom:5px}
+.mf-step.past .dot{background:#fff;border-color:#fff}
+.mf-step.now .dot{background:var(--gold);border-color:#fff;animation:pulse 1.4s infinite}
+.mf-step.now .lbl{background:#fff;color:var(--red-d);border-radius:99px;padding:0 8px}
+.mf-step .grp{position:absolute;top:-20px;font-size:.72rem;opacity:.9;white-space:nowrap}
+.mf-step .when{font-size:.68rem;opacity:.75;font-family:Nunito}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.sync{font-size:.8rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--green-l);color:var(--green)}
+.sync.off{background:#FFF3D9;color:#8A5D0B}
 /* nav */
 nav.top{position:sticky;top:0;z-index:5;background:rgba(255,253,248,.95);backdrop-filter:blur(6px);border-bottom:2px dashed var(--line)}
 nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
@@ -202,15 +217,27 @@ footer svg{width:90px;height:auto}
       <svg viewBox="0 0 150 160"><use href="#lui" width="120" height="160"/><use href="#bonnet" width="120" height="160"/><use href="#flute" x="104" y="96" width="30" height="60"/></svg>
       <svg viewBox="0 0 150 160"><use href="#flute" x="0" y="96" width="30" height="60"/><use href="#elle" x="26" width="120" height="160"/><use href="#bonnet" x="26" width="120" height="160"/></svg>
     </div>
+    <div class="minifrise" aria-label="Où on en est">
+      <div class="mf-track" id="mfTrack"><div class="mf-line"><div class="mf-fill" id="mfFill"></div></div></div>
+    </div>
   </div>
 </header>
 
 <nav class="top"><div class="wrap">
-  <a href="#menus">🍽️ Menus</a><a href="#frise">⏱️ Frise</a><a href="#recettes">📖 Recettes</a><a href="#courses">🛒 Courses</a><a href="#deco">🕯️ Déco</a>
+  <a href="#courses">🛒 Courses</a><a href="#menus">🍽️ Menus</a><a href="#frise">⏱️ Frise</a><a href="#recettes">📖 Recettes</a><a href="#deco">🕯️ Déco</a>
 </div></nav>
 
 <main class="wrap">
 
+<section id="courses">
+  <div class="sec-title"><span class="ico">🛒</span><h2>La liste de courses commune</h2></div>
+  <div class="shop-head">
+    <p class="lead" style="margin:0">Tout pour les deux repas (7 + 7 personnes), regroupé par rayon. <b>Liste partagée :</b> quand quelqu'un coche un produit, tout le monde le voit rayé. « placard ? » = vérifie d'abord chez toi.</p>
+    <div style="display:flex;gap:8px;align-items:center"><span id="sync" class="sync off">⏳ connexion…</span><button class="btn" onclick="window.print()">🖨️ Imprimer</button></div>
+  </div>
+  <div class="progress"><span id="shopTxt">0 / 0</span><div class="bar"><div id="shopBar"></div></div></div>
+  <div class="aisles" id="aisles"></div>
+</section>
 <section id="menus">
   <div class="sec-title"><span class="ico">🍽️</span><h2>Les menus</h2></div>
   <div class="grid2" id="menuCards"></div>
@@ -233,15 +260,6 @@ footer svg{width:90px;height:auto}
   <div id="recipeList"></div>
 </section>
 
-<section id="courses">
-  <div class="sec-title"><span class="ico">🛒</span><h2>La liste de courses</h2></div>
-  <div class="shop-head">
-    <p class="lead" style="margin:0">Tout pour les deux repas (7 + 7 personnes), regroupé par rayon. « placard ? » = vérifie d'abord chez toi.</p>
-    <div style="display:flex;gap:8px"><button class="btn" onclick="window.print()">🖨️ Imprimer</button><button class="btn ghost" id="resetShop">Tout décocher</button></div>
-  </div>
-  <div class="progress"><span id="shopTxt">0 / 0</span><div class="bar"><div id="shopBar"></div></div></div>
-  <div class="aisles" id="aisles"></div>
-</section>
 
 <section id="deco">
   <div class="sec-title"><span class="ico">🕯️</span><h2>La déco de table</h2></div>
@@ -570,13 +588,52 @@ window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#r-")){do
 const D=RID.deco;
 $("#decoCard").innerHTML=`<h3 style="color:var(--red-d)" id="r-deco">${D.emoji} Mode d'emploi</h3><div class="ing"><h4>Matériel</h4><ul>${D.ing[0].l.map(i=>`<li>${i}</li>`).join("")}</ul></div><div class="how"><h4>Étapes</h4><ol>${D.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="tip">💡 ${D.tip}</div></div>`;
 
-// courses
-const sh = store.get("noel-shop"); let sn=0;
-$("#aisles").innerHTML = SHOP.map((a,ai)=>`<div class="aisle card"><h3>${a.r}</h3>${a.l.map(([nom,q,pour,pl],ii)=>{const k=ai+"-"+ii;sn++;return `<label class="item ${pl?"pantry":""} ${sh[k]?"done":""}" data-k="${k}"><input type="checkbox" ${sh[k]?"checked":""}><span><span class="n">${nom}</span><span class="for">${pour}</span></span><span class="q">${q}</span></label>`}).join("")}</div>`).join("");
-function shProg(){const s=store.get("noel-shop");const d=Object.values(s).filter(Boolean).length;$("#shopTxt").textContent=`${d} / ${sn} articles`;$("#shopBar").style.width=(100*d/sn)+"%";}
-document.querySelectorAll(".item").forEach(el=>el.querySelector("input").addEventListener("change",e=>{const s=store.get("noel-shop");s[el.dataset.k]=e.target.checked;store.set("noel-shop",s);el.classList.toggle("done",e.target.checked);shProg();}));
-$("#resetShop").addEventListener("click",()=>{store.set("noel-shop",{});document.querySelectorAll(".item").forEach(el=>{el.classList.remove("done");el.querySelector("input").checked=false});shProg();});
-shProg();
+// courses partagées
+const API = "https://agents.tail03c5bd.ts.net:8443";
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+let shared = store.get("noel-shop2"), online = false, sn = 0;
+$("#aisles").innerHTML = SHOP.map(a=>`<div class="aisle card"><h3>${a.r}</h3>${a.l.map(([nom,q,pour,pl])=>{sn++;return `<label class="item ${pl?"pantry":""}" data-k="${slug(nom)}"><input type="checkbox"><span><span class="n">${nom}</span><span class="for">${pour}</span></span><span class="q">${q}</span></label>`}).join("")}</div>`).join("");
+const items = [...document.querySelectorAll(".item")];
+function paint(){
+  let d=0; items.forEach(el=>{const on=!!shared[el.dataset.k]; if(on)d++; el.classList.toggle("done",on); el.querySelector("input").checked=on;});
+  $("#shopTxt").textContent=`${d} / ${sn} articles`; $("#shopBar").style.width=(100*d/sn)+"%";
+  const s=$("#sync"); s.className="sync"+(online?"":" off"); s.textContent=online?"🟢 liste partagée":"🔴 hors ligne : coches gardées sur ce téléphone";
+}
+async function pull(){
+  try{ const r=await fetch(API+"/state",{cache:"no-store"}); if(!r.ok) throw 0; shared=await r.json(); online=true; store.set("noel-shop2",shared); }
+  catch(e){ online=false; }
+  paint();
+}
+items.forEach(el=>el.querySelector("input").addEventListener("change",async e=>{
+  const k=el.dataset.k, v=e.target.checked;
+  if(v) shared[k]=true; else delete shared[k];
+  store.set("noel-shop2",shared); paint();
+  try{ const r=await fetch(API+"/toggle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k,v})}); if(!r.ok) throw 0; shared=await r.json(); online=true; }
+  catch(err){ online=false; }
+  paint();
+}));
+paint(); pull(); setInterval(()=>{ if(!document.hidden) pull(); },4000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); });
+
+// mini frise (se remplit avec l'heure, heure de Paris)
+const MF = [
+ ["Avant","Courses","2026-12-22T10:00"],["","Pâte","2026-12-23T18:00"],["","Farce","2026-12-24T11:00"],["","Table","2026-12-24T14:00"],["","Tarte","2026-12-24T17:00"],
+ ["🌙 24 soir","Apéro","2026-12-24T19:30"],["","Entrées","2026-12-24T20:15"],["","Plat","2026-12-24T20:50"],["","Fromage","2026-12-24T21:30"],
+ ["☀️ 25 midi","Cuisine","2026-12-25T09:30"],["","Apéro","2026-12-25T12:30"],["","Entrée","2026-12-25T13:00"],["","Plat","2026-12-25T13:35"],["","Fromage","2026-12-25T14:30"]
+].map(([g,l,t])=>({g,l,t:new Date(t+":00+01:00")}));
+const fmt = d => d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h");
+const day = d => d.toLocaleDateString("fr-FR",{day:"numeric",timeZone:"Europe/Paris"});
+$("#mfTrack").insertAdjacentHTML("beforeend", MF.map((s,i)=>`<div class="mf-step" id="mf${i}">${s.g?`<span class="grp">${s.g}</span>`:""}<span class="dot"></span><span class="lbl">${s.l}</span><span class="when">${i<5?day(s.t)+" · ":""}${fmt(s.t)}</span></div>`).join(""));
+const tParam = new URLSearchParams(location.search).get("t");
+function mfTick(){
+  const now = tParam ? new Date(tParam+":00+01:00") : new Date();
+  let idx=-1; MF.forEach((s,i)=>{ if(now>=s.t) idx=i; });
+  let frac = idx<0 ? 0 : idx>=MF.length-1 ? MF.length-1 : idx + (now-MF[idx].t)/(MF[idx+1].t-MF[idx].t);
+  $("#mfFill").style.width = (100*frac/(MF.length-1))+"%";
+  MF.forEach((s,i)=>{ const el=$("#mf"+i); el.classList.toggle("past",i<idx); el.classList.toggle("now",i===idx); });
+  if(idx>=0){ const box=$(".minifrise"), el=$("#mf"+idx); box.scrollLeft = el.offsetLeft - box.clientWidth/2; }
+}
+mfTick(); setInterval(mfTick,60000);
 
 // neige
 const snow=$("#snow");for(let i=0;i<22;i++){const f=document.createElement("i");f.textContent=["❄","✦","•"][i%3];f.style.left=Math.random()*100+"vw";f.style.fontSize=(8+Math.random()*12)+"px";f.style.animationDuration=(9+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*20)+"s";snow.appendChild(f);}
