@@ -136,6 +136,17 @@ section{padding:38px 0 10px}
 .item .for{display:block;font-size:.78rem;color:var(--muted);font-weight:600}
 .item .q{font-weight:700;color:var(--red-d);white-space:nowrap;text-align:right}
 .item.done .n{text-decoration:line-through;opacity:.55}
+.item .q small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+.btab{width:100%;border-collapse:collapse;margin:8px 0}
+.btab td{padding:5px 0;border-bottom:1px dotted var(--line)}
+.btab td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.btotal{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btotal .big{font-family:Fredoka;font-size:2rem;color:var(--red-d)}
+.btotal .pp{background:var(--green-l);color:var(--green);font-weight:700;border-radius:999px;padding:4px 12px}
+.cave li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.cave li b{white-space:nowrap;color:var(--red-d)}
+@media (max-width:720px){#caveCards{grid-template-columns:1fr!important}}
+.cave ul{list-style:none;padding:0;margin:8px 0 0}
 .item.pantry .n::after{content:" · placard ?";font-size:.75rem;color:#8A5D0B;font-weight:700}
 /* déco */
 .deco-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
@@ -224,7 +235,7 @@ footer svg{width:90px;height:auto}
 </header>
 
 <nav class="top"><div class="wrap">
-  <a href="#courses">🛒 Courses</a><a href="#menus">🍽️ Menus</a><a href="#frise">⏱️ Frise</a><a href="#recettes">📖 Recettes</a><a href="#deco">🕯️ Déco</a>
+  <a href="#courses">🛒 Courses</a><a href="#budget">💶 Budget</a><a href="#cave">🍷 Cave</a><a href="#menus">🍽️ Menus</a><a href="#frise">⏱️ Frise</a><a href="#recettes">📖 Recettes</a><a href="#deco">🕯️ Déco</a>
 </div></nav>
 
 <main class="wrap">
@@ -237,6 +248,16 @@ footer svg{width:90px;height:auto}
   </div>
   <div class="progress"><span id="shopTxt">0 / 0</span><div class="bar"><div id="shopBar"></div></div></div>
   <div class="aisles" id="aisles"></div>
+</section>
+<section id="budget">
+  <div class="sec-title"><span class="ico">💶</span><h2>Le budget</h2></div>
+  <p class="lead">Estimation au prix moyen en supermarché (décembre), produit par produit. Ce qui sert aux deux repas est partagé selon ce qui est mangé chaque jour ; la déco est coupée en deux. Compte ±10 %.</p>
+  <div class="grid2" id="budgetCards"></div>
+</section>
+<section id="cave">
+  <div class="sec-title"><span class="ico">🍷</span><h2>La cave</h2></div>
+  <p class="lead">Plusieurs appellations par vin pour varier et trouver facilement en rayon. Toutes à <b>moins de 15 € la bouteille</b> ; le budget compte le milieu de la fourchette.</p>
+  <div class="grid2" id="caveCards" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))"></div>
 </section>
 <section id="menus">
   <div class="sec-title"><span class="ico">🍽️</span><h2>Les menus</h2></div>
@@ -337,7 +358,7 @@ const R = [
 {id:"saumon-champagne", nom:"Saumon au champagne", repas:"25", plat:"Plat", emoji:"🍾", temps:"25 min",
  ing:[{t:"Ingrédients",l:["7 pavés de saumon sans peau (~150 g, 1,05 kg au total)","3 échalotes","30 cl de champagne brut","30 cl de crème liquide entière","30 g de beurre","Un filet d'huile d'olive","½ bouquet d'aneth (ou de ciboulette)","½ citron","Sel, poivre"]}],
  steps:["Sortir le saumon du frigo 20 min avant la cuisson.","<b>Base de sauce (à l'avance) :</b> faire fondre les échalotes ciselées dans 15 g de beurre 3 min sans coloration. Verser le champagne, réduire de moitié (~8 min). Réserver.","Poser les pavés dans un plat huilé, sel, poivre, filet d'huile. Four <b>180 °C, 12 à 15 min</b> (cœur encore nacré).","Pendant ce temps : ajouter la crème à la réduction, laisser frémir 5 min jusqu'à ce qu'elle nappe la cuillère. Hors du feu, ajouter 15 g de beurre froid, un trait de citron, sel, poivre. Filtrer si on la veut lisse.","Napper les pavés, parsemer d'aneth."],
- tip:"Le reste de la bouteille de cuisine… pour le cuisinier 🥂"},
+ tip:"On prend les 30 cl dans la bouteille du 25 : le reste (≈4 coupes) part à l'apéro 🥂"},
 {id:"haricots", nom:"Poêlée de haricots verts, ail & persil", repas:"25", plat:"Plat", emoji:"🫛", temps:"15 min",
  ing:[{t:"Ingrédients",l:["1,2 kg de haricots verts extra-fins (frais ou surgelés)","3 gousses d'ail","1 bouquet de persil plat","40 g de beurre","Gros sel, sel, poivre"]}],
  steps:["Équeuter les haricots (frais). Peut se faire la veille.","Les cuire 6 à 7 min dans une grande casserole d'eau bouillante bien salée : ils restent croquants. Les plonger aussitôt dans de l'eau glacée, égoutter. Peut se faire le matin.","Au dernier moment : beurre mousseux dans une grande poêle, ail haché 1 min sans le brûler, haricots 4 à 5 min, persil ciselé, sel, poivre."]},
@@ -387,7 +408,7 @@ const MENUS = [
   ["Fromage","salade-fromage","Salade & plateau de fromages"],
   ["Boisson","","🥂 Champagne à l'apéro, vin blanc du Jura, vin rouge"]]},
  {when:"Jeudi 25 décembre · midi", titre:"Le déjeuner de Noël", items:[
-  ["Apéro","","🥂 Champagne & reste de tarte aux oignons"],
+  ["Apéro","","🥂 Champagne (la bouteille de la sauce) & reste de tarte aux oignons"],
   ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
   ["Entrée","tatin-echalote","Tatin d'échalote individuelle, mâche & copeaux de parmesan"],
   ["Plat","saumon-champagne","Saumon au champagne"],
@@ -458,112 +479,146 @@ const DAYS = [
 // [nom, quantité, pour quoi, placard?]
 const SHOP = [
  {r:"🥬 Fruits & légumes", l:[
-  ["Oignons doux (type Cévennes)","900 g (≈6)","tarte aux oignons"],
-  ["Oignons jaunes","8 (≈1 kg)","vol-au-vent 2, tourte 1, jus 1, boulangères 4"],
-  ["Échalotes","1,2 kg (≈29)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1"],
-  ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, jus, boulangères, haricots"],
-  ["Champignons de Paris bruns","1,2 kg","vol-au-vent 525 g, tourte 500 g, jus 180 g"],
-  ["Girolles ou cèpes","200 g (ou 300 g surgelés)","vol-au-vent"],
-  ["Butternut","1 grosse (≈1 kg)","tourte"],
-  ["Poireau","1 gros","tourte"],
-  ["Carottes","5","crudités 4, jus 1"],
-  ["Concombre","1","crudités"],
-  ["Radis","1 botte","crudités"],
-  ["Tomates cerises","250 g","crudités"],
-  ["Pommes de terre agria","1,5 kg","boulangères"],
-  ["Pommes de terre grenaille","2 kg","Mont d'Or"],
-  ["Haricots verts extra-fins","1,2 kg (frais ou surgelés)","poêlée"],
-  ["Mâche","200 g","tatins"],
-  ["Salades","2 (laitue + frisée ou batavia)","salade du 24 et du 25"],
-  ["Citrons","6","huîtres 4, toasts, saumon"],
-  ["Persil plat","2 gros bouquets","vol-au-vent, haricots"],
-  ["Thym frais","2 bottes","tarte, tourte, jus, tatins, Mont d'Or"],
-  ["Aneth","2 bouquets","toasts, feuilleté, saumon"],
-  ["Pousses d'épinards","300 g","feuilleté au saumon"],
-  ["Ciboulette","1 bouquet","œufs cocotte"],
-  ["Laurier","2 feuilles","jus",1],
-  ["Oranges","2","déco (oranges séchées)"]
+  ["Oignons doux (type Cévennes)","900 g (≈6)","tarte aux oignons",0,3.20,1],
+  ["Oignons jaunes","8 (≈1 kg)","vol-au-vent 2, tourte 1, jus 1, boulangères 4",0,1.80,.5],
+  ["Échalotes","1,2 kg (≈29)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1",0,6.00,.15],
+  ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, jus, boulangères, haricots",0,1.60,.6],
+  ["Champignons de Paris bruns","1,2 kg","vol-au-vent 525 g, tourte 500 g, jus 180 g",0,7.20,1],
+  ["Girolles ou cèpes","200 g (ou 300 g surgelés)","vol-au-vent",0,7.00,1],
+  ["Butternut","1 grosse (≈1 kg)","tourte",0,2.50,1],
+  ["Poireau","1 gros","tourte",0,1.00,1],
+  ["Carottes","5","crudités 4, jus 1",0,.80,1],
+  ["Concombre","1","crudités",0,1.00,1],
+  ["Radis","1 botte","crudités",0,1.50,1],
+  ["Tomates cerises","250 g","crudités",0,2.00,1],
+  ["Pommes de terre agria","1,5 kg","boulangères",0,2.00,0],
+  ["Pommes de terre grenaille","2 kg","Mont d'Or",0,4.50,1],
+  ["Haricots verts extra-fins","1,2 kg (frais ou surgelés)","poêlée",0,6.00,0],
+  ["Mâche","200 g","tatins",0,2.50,0],
+  ["Salades","2 (laitue + frisée ou batavia)","salade du 24 et du 25",0,2.40,.5],
+  ["Citrons","6","huîtres 4, toasts, saumon",0,2.40,.5],
+  ["Persil plat","2 gros bouquets","vol-au-vent, haricots",0,2.00,.5],
+  ["Thym frais","2 bottes","tarte, tourte, jus, tatins, Mont d'Or",0,2.00,.8],
+  ["Aneth","2 bouquets","toasts, feuilleté, saumon",0,2.00,.67],
+  ["Pousses d'épinards","300 g","feuilleté au saumon",0,2.80,1],
+  ["Ciboulette","1 bouquet","œufs cocotte",0,1.00,1],
+  ["Laurier","2 feuilles","jus",1,.50,1],
+  ["Oranges","2","déco (oranges séchées)",0,.80,.5]
  ]},
  {r:"🧈 Crèmerie, œufs & frais", l:[
-  ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune + marge"],
-  ["Beurre doux","750 g (3 plaquettes)","pâte 240 g, boulangères 90 g, + toutes les cuissons"],
-  ["Beurre demi-sel","250 g","pain de seigle des huîtres"],
-  ["Crème liquide entière","70 cl","œufs cocotte 20 cl, saumon 30 cl, tourte 12 cl"],
-  ["Crème fraîche épaisse","40 cl","vol-au-vent (35 cl)"],
-  ["Fromage frais (type St Môret)","300 g","toasts 150 g, feuilleté 150 g"],
-  ["Emmental râpé","450 g","tarte aux oignons"],
-  ["Parmesan en bloc","200 g","œufs cocotte 70 g, tourte 35 g, copeaux 70 g"],
-  ["Tofu fumé","150 g","œufs cocotte (remplace les lardons)"],
-  ["Pâtes feuilletées","6 (4 rectangulaires + 2 rondes)","tourte 2, feuilleté 2, tatins 2"],
-  ["Miso","1 petit pot","jus"]
+  ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune + marge",0,6.90,1],
+  ["Beurre doux","750 g (3 plaquettes)","pâte 240 g, boulangères 90 g, + toutes les cuissons",0,7.80,.65],
+  ["Beurre demi-sel","250 g","pain de seigle des huîtres",0,2.70,.5],
+  ["Crème liquide entière","70 cl","œufs cocotte 20 cl, saumon 30 cl, tourte 12 cl",0,2.80,.5],
+  ["Crème fraîche épaisse","40 cl","vol-au-vent (35 cl)",0,2.20,1],
+  ["Fromage frais (type St Môret)","300 g","toasts 150 g, feuilleté 150 g",0,4.40,1],
+  ["Emmental râpé","450 g","tarte aux oignons",0,4.50,1],
+  ["Parmesan en bloc","200 g","œufs cocotte 70 g, tourte 35 g, copeaux 70 g",0,5.50,.6],
+  ["Tofu fumé","150 g","œufs cocotte (remplace les lardons)",0,2.50,1],
+  ["Pâtes feuilletées","6 (4 rectangulaires + 2 rondes)","tourte 2, feuilleté 2, tatins 2",0,10.80,.67],
+  ["Miso","1 petit pot","jus",0,4.00,1]
  ]},
  {r:"🧀 Fromages", l:[
-  ["Mont d'Or","2 × ~500 g","plat du 24"],
-  ["Comté","600 g","tourte 50 g + plateaux"],
-  ["Bûche de chèvre","250 g","plateau du 24"],
-  ["Bleu (Roquefort ou Fourme d'Ambert)","250 g","plateaux"],
-  ["Brie de Meaux","≈400 g","plateau du 25"],
-  ["Tomme de Savoie","300 g","plateau du 25"]
+  ["Mont d'Or","2 × ~500 g","plat du 24",0,21.00,1],
+  ["Comté","600 g","tourte 50 g + plateaux",0,12.00,.6],
+  ["Bûche de chèvre","250 g","plateau du 24",0,3.00,1],
+  ["Bleu (Roquefort ou Fourme d'Ambert)","250 g","plateaux",0,6.20,.5],
+  ["Brie de Meaux","≈400 g","plateau du 25",0,6.40,0],
+  ["Tomme de Savoie","300 g","plateau du 25",0,4.80,0]
  ]},
  {r:"🐟 Poisson", l:[
-  ["Huîtres creuses n°3","14 douzaines (7 par repas)","à récupérer le 24 à 11 h 30 (à réserver)"],
-  ["Saumon fumé","200 g","toasts"],
-  ["Pavés de saumon sans peau","7 (≈1,05 kg)","saumon au champagne (25)"],
-  ["Filet de saumon sans peau, en 1 pièce","800 g","feuilleté au saumon (24)"]
+  ["Huîtres creuses n°3","14 douzaines (7 par repas)","à récupérer le 24 à 11 h 30 (à réserver)",0,140.00,.5],
+  ["Saumon fumé","200 g","toasts",0,7.00,1],
+  ["Pavés de saumon sans peau","7 (≈1,05 kg)","saumon au champagne (25)",0,23.10,0],
+  ["Filet de saumon sans peau, en 1 pièce","800 g","feuilleté au saumon (24)",0,17.60,1]
  ]},
  {r:"🥖 Boulangerie", l:[
-  ["Baguettes","3 le 24 + 3 le 25","mouillettes, fromages, table"],
-  ["Pain de mie","1 paquet","toasts (7 tranches)"],
-  ["Pain de seigle","1","huîtres (les 2 jours)"],
-  ["Bouchées feuilletées (vol-au-vent)","7","vol-au-vent"]
+  ["Baguettes","3 le 24 + 3 le 25","mouillettes, fromages, table",0,6.60,.5],
+  ["Pain de mie","1 paquet","toasts (7 tranches)",0,1.80,1],
+  ["Pain de seigle","1","huîtres (les 2 jours)",0,3.00,.5],
+  ["Bouchées feuilletées (vol-au-vent)","7","vol-au-vent",0,5.00,1]
  ]},
  {r:"🥫 Épicerie", l:[
-  ["Châtaignes cuites (bocal ou sous vide)","200 g","tourte"],
-  ["Farine","300 g","pâte 260 g, jus","1"],
-  ["Fécule de maïs (Maïzena)","1 boîte","pâte 135 g, vol-au-vent"],
-  ["Sucre","un peu","pâte, tatins",1],
-  ["Sel fin, gros sel, poivre noir","—","partout",1],
-  ["Huile de tournesol","40 cl","mayonnaise"],
-  ["Huile d'arachide","12 cl (105 g)","tarte aux oignons"],
-  ["Huile d'olive","25 cl","tourte, saumon, vinaigrettes",1],
-  ["Vinaigre blanc","1,5 c. à soupe","pâte",1],
-  ["Vinaigre de vin","1 petite bouteille","mayo, vinaigrettes",1],
-  ["Vinaigre balsamique","5 c. à soupe","tatins, vinaigrette",1],
-  ["Moutarde de Dijon","1 pot","mayo, jus, vinaigrettes",1],
-  ["Moutarde à l'ancienne","1 c. à soupe bombée","tourte",1],
-  ["Sauce soja","2 c. à soupe","jus, œufs cocotte",1],
-  ["Concentré de tomate","1 petit tube","jus",1],
-  ["Bouillon de légumes","2 cubes (90 cl)","boulangères",1],
-  ["Cornichons","1 bocal","Mont d'Or"],
-  ["Olives","2 pots","apéros"],
-  ["Chips ou crackers","2 paquets","apéro"],
-  ["Cacahuètes ou noix de cajou","1 sachet","apéro"],
-  ["Papier alu, film, papier cuisson","—","Mont d'Or, tatins, restes",1]
+  ["Châtaignes cuites (bocal ou sous vide)","200 g","tourte",0,3.50,1],
+  ["Farine","300 g","pâte 260 g, jus",1,1.00,1],
+  ["Fécule de maïs (Maïzena)","1 boîte","pâte 135 g, vol-au-vent",0,2.00,1],
+  ["Sucre","un peu","pâte, tatins",1,1.20,.5],
+  ["Sel fin, gros sel, poivre noir","—","partout",1,3.00,.5],
+  ["Huile de tournesol","40 cl","mayonnaise",0,2.20,1],
+  ["Huile d'arachide","12 cl (105 g)","tarte aux oignons",0,3.50,1],
+  ["Huile d'olive","25 cl","tourte, saumon, vinaigrettes",1,9.00,.5],
+  ["Vinaigre blanc","1,5 c. à soupe","pâte",1,.80,1],
+  ["Vinaigre de vin","1 petite bouteille","mayo, vinaigrettes",1,1.50,.5],
+  ["Vinaigre balsamique","5 c. à soupe","tatins, vinaigrette",1,2.50,0],
+  ["Moutarde de Dijon","1 pot","mayo, jus, vinaigrettes",1,1.80,.6],
+  ["Moutarde à l'ancienne","1 c. à soupe bombée","tourte",1,1.80,1],
+  ["Sauce soja","2 c. à soupe","jus, œufs cocotte",1,2.00,1],
+  ["Concentré de tomate","1 petit tube","jus",1,1.00,1],
+  ["Bouillon de légumes","2 cubes (90 cl)","boulangères",1,1.50,0],
+  ["Cornichons","1 bocal","Mont d'Or",0,2.20,1],
+  ["Olives","2 pots","apéros",0,4.60,.5],
+  ["Chips ou crackers","2 paquets","apéro",0,3.60,.5],
+  ["Cacahuètes ou noix de cajou","1 sachet","apéro",0,2.50,1],
+  ["Papier alu, film, papier cuisson","—","Mont d'Or, tatins, restes",1,6.00,.5]
  ]},
  {r:"🍾 Boissons", l:[
-  ["Champagne brut","3 bouteilles","1 apéro du 24, 1 apéro du 25, 1 pour la sauce du saumon"],
-  ["Vin blanc du Jura (savagnin ou chardonnay)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat)"],
-  ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25"],
-  ["Vin rouge","2 bouteilles","fromages des 2 repas + 70 ml pour le jus"],
-  ["Eau plate","6 × 1,5 L","les 2 repas"],
-  ["Eau gazeuse","4 × 1 L","les 2 repas"],
-  ["Jus de pomme","2 L","sans alcool"],
-  ["Soda","1,5 L","sans alcool"],
-  ["Café, thé, tisane","—","fin de repas",1]
+  ["Champagne brut","2 bouteilles","1 apéro du 24 · 1 le 25 : 30 cl pour la sauce, le reste à l'apéro (voir la cave)",0,28.00,.5],
+  ["Vin blanc du Jura (savagnin ou chardonnay)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat) · appellations : voir la cave",0,24.00,1],
+  ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25 · appellations : voir la cave",0,22.50,1/3],
+  ["Vin rouge","2 bouteilles","fromages des 2 repas + 70 ml pour le jus · appellations : voir la cave",0,18.00,.5],
+  ["Eau plate","6 × 1,5 L","les 2 repas",0,2.40,.5],
+  ["Eau gazeuse","4 × 1 L","les 2 repas",0,3.20,.5],
+  ["Jus de pomme","2 L","sans alcool",0,3.60,.5],
+  ["Soda","1,5 L","sans alcool",0,2.00,.5],
+  ["Café, thé, tisane","—","fin de repas",1,4.00,.5]
  ]},
  {r:"🕯️ Déco de table", l:[
-  ["Chemin de table kraft ou lin","1","centre de table"],
-  ["Serviettes","14 papier (ou 7 tissu)","pliage sapin, 2 repas"],
-  ["Bougies chauffe-plat","12","photophores"],
-  ["Photophores (ou verres, bocaux)","4","centre de table",1],
-  ["Guirlande LED à piles","1 (2–3 m)","dans les branches"],
-  ["Branches de sapin ou d'eucalyptus","1 belle brassée","jardin ou fleuriste"],
-  ["Pommes de pin","10","à ramasser en balade"],
-  ["Couteaux à huîtres","2","ouverture à deux",1],
-  ["Étiquettes kraft + ficelle","7","porte-noms"],
-  ["Bâtons de cannelle","7","porte-noms"],
-  ["Papillotes","1 sachet","1 par assiette"]
+  ["Chemin de table kraft ou lin","1","centre de table",0,5.00,.5],
+  ["Serviettes","14 papier (ou 7 tissu)","pliage sapin, 2 repas",0,3.00,.5],
+  ["Bougies chauffe-plat","12","photophores",0,3.00,.5],
+  ["Photophores (ou verres, bocaux)","4","centre de table",1,0,.5],
+  ["Guirlande LED à piles","1 (2–3 m)","dans les branches",0,8.00,.5],
+  ["Branches de sapin ou d'eucalyptus","1 belle brassée","jardin ou fleuriste",0,0,.5],
+  ["Pommes de pin","10","à ramasser en balade",0,0,.5],
+  ["Couteaux à huîtres","2","ouverture à deux",1,8.00,.5],
+  ["Étiquettes kraft + ficelle","7","porte-noms",0,3.00,.5],
+  ["Bâtons de cannelle","7","porte-noms",0,2.50,.5],
+  ["Papillotes","1 sachet","1 par assiette",0,5.00,.5]
  ]}
+];
+
+/* ===================== CAVE (toutes < 15 € la bouteille) ===================== */
+const CAVE = [
+ {t:"🥂 Champagne · 2 bouteilles", n:"1 pour l'apéro du 24. 1 pour le 25 : 30 cl dans la sauce du saumon, le reste (≈4 coupes) à l'apéro.", l:[
+  ["Champagne brut, marque de l'enseigne (Lidl, Leclerc, Intermarché, U…)","11–15 €"],
+  ["Champagne demi-sec, marque de l'enseigne (plus doux, pour ceux qui n'aiment pas le brut)","12–15 €"],
+  ["Si le rayon champagne est vide : Crémant de Loire","6–10 €"],
+  ["… ou Crémant d'Alsace","7–10 €"],
+  ["… ou Crémant de Bourgogne","8–12 €"],
+  ["… ou Crémant du Jura","9–13 €"],
+  ["… ou Blanquette de Limoux","7–10 €"]]},
+ {t:"🧀 Blanc pour le Mont d'Or · 2 bouteilles", n:"Un blanc de montagne, un peu gras : il va avec le fromage et 10 cl partent dans le plat.", l:[
+  ["Côtes du Jura chardonnay","10–14 €"],
+  ["Arbois chardonnay","12–15 €"],
+  ["Côtes du Jura « tradition » (chardonnay-savagnin)","12–15 €"],
+  ["Roussette de Savoie","9–12 €"],
+  ["Vin de Savoie Apremont ou Chignin","7–10 €"],
+  ["Mâcon-Villages","8–11 €"]]},
+ {t:"🦪 Blanc sec pour les huîtres et le saumon · 3 bouteilles", n:"Sec, vif, salin. Une bouteille le 24, deux le 25.", l:[
+  ["Muscadet Sèvre-et-Maine sur lie (le local)","5–9 €"],
+  ["Gros-Plant du Pays nantais","4–6 €"],
+  ["Picpoul de Pinet","6–9 €"],
+  ["Entre-deux-Mers","6–8 €"],
+  ["Touraine sauvignon","7–10 €"],
+  ["Quincy ou Reuilly","11–15 €"],
+  ["Petit Chablis","11–15 €"]]},
+ {t:"🍷 Rouge pour les fromages · 2 bouteilles", n:"Fruité et pas trop tannique, pour ne pas écraser les fromages. 70 ml partent dans le jus de la tourte.", l:[
+  ["Saumur-Champigny","7–11 €"],
+  ["Chinon ou Bourgueil","8–12 €"],
+  ["Côtes-du-Rhône Villages","7–10 €"],
+  ["Morgon ou Fleurie (cru du Beaujolais)","10–14 €"],
+  ["Bourgogne pinot noir","12–15 €"],
+  ["Côtes de Bourg ou Bordeaux supérieur","7–10 €"]]}
 ];
 
 /* ===================== RENDU ===================== */
@@ -615,7 +670,27 @@ $("#decoCard").innerHTML=`<h3 style="color:var(--red-d)" id="r-deco">${D.emoji} 
 const API = "https://agents.tail03c5bd.ts.net:8443";
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 let shared = store.get("noel-shop2"), online = false, sn = 0;
-$("#aisles").innerHTML = SHOP.map(a=>`<div class="aisle card"><h3>${a.r}</h3>${a.l.map(([nom,q,pour,pl])=>{sn++;return `<label class="item ${pl?"pantry":""}" data-k="${slug(nom)}"><input type="checkbox"><span><span class="n">${nom}</span><span class="for">${pour}</span></span><span class="q">${q}</span></label>`}).join("")}</div>`).join("");
+const eur = v => v.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+$("#aisles").innerHTML = SHOP.map(a=>`<div class="aisle card"><h3>${a.r}</h3>${a.l.map(([nom,q,pour,pl,px])=>{sn++;return `<label class="item ${pl?"pantry":""}" data-k="${slug(nom)}"><input type="checkbox"><span><span class="n">${nom}</span><span class="for">${pour}</span></span><span class="q">${q}${px?`<small>≈ ${eur(px)}</small>`:""}</span></label>`}).join("")}</div>`).join("");
+
+// budget par jour
+const PERS = 7;
+const BUD = [["24","🌙 Réveillon du 24 au soir",1],["25","☀️ Déjeuner du 25 midi",0]].map(([k,titre,j])=>{
+  const rows = SHOP.map(a=>({r:a.r, v:a.l.reduce((s,[, , ,pl,px=0,p24=0])=>s+px*(j?p24:1-p24),0)}));
+  const pantry = SHOP.flatMap(a=>a.l).reduce((s,[, , ,pl,px=0,p24=0])=>s+(pl?px*(j?p24:1-p24):0),0);
+  const tot = rows.reduce((s,x)=>s+x.v,0);
+  return {k,titre,rows,pantry,tot};
+});
+const grand = BUD.reduce((s,b)=>s+b.tot,0);
+$("#budgetCards").innerHTML = BUD.map(b=>`<div class="card"><h3 style="color:var(--green)">${b.titre}</h3>
+ <table class="btab">${b.rows.filter(x=>x.v>0).map(x=>`<tr><td>${x.r}</td><td>${eur(x.v)}</td></tr>`).join("")}</table>
+ <div class="btotal"><span class="big">≈ ${Math.round(b.tot)} €</span><span class="pp">👥 ≈ ${eur(b.tot/PERS)} / personne</span></div>
+ <p class="src">Dont ≈ ${Math.round(b.pantry)} € de produits « placard ? » : à retirer si tu les as déjà.</p></div>`).join("")
+ + `<div class="card" style="grid-column:1/-1"><div class="btotal"><span><b>Les deux repas</b> · 7 personnes</span><span class="big">≈ ${Math.round(grand)} €</span><span class="pp">👥 ≈ ${eur(grand/PERS)} / personne</span></div>
+ <p class="src">Le plus gros poste : les huîtres (≈ 10 € la douzaine de n°3, 140 € pour les 14 douzaines). Prix relevés : Mont d'Or AOP ≈ 9–12 € la boîte de 500 g, Roquefort ≈ 25 €/kg, crémant ≈ 6,50 € en moyenne, champagne de marque distributeur 11–15 €.</p></div>`;
+
+// cave
+$("#caveCards").innerHTML = CAVE.map(c=>`<div class="card cave"><h3 style="color:var(--green)">${c.t}</h3><p style="margin:0;color:var(--muted)">${c.n}</p><ul>${c.l.map(([n,p])=>`<li><span>${n}</span><b>${p}</b></li>`).join("")}</ul></div>`).join("");
 const items = [...document.querySelectorAll(".item")];
 function paint(){
   let d=0; items.forEach(el=>{const on=!!shared[el.dataset.k]; if(on)d++; el.classList.toggle("done",on); el.querySelector("input").checked=on;});
