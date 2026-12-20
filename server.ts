@@ -15,6 +15,7 @@ const cors = (req: Request) => {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Cache-Control": "no-store",
+    "Access-Control-Allow-Private-Network": "true",
   };
 };
 const json = (req: Request, body: unknown, status = 200) =>
