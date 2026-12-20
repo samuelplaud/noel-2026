@@ -324,8 +324,8 @@ footer svg{width:90px;height:auto}
 /* ===================== RECETTES ===================== */
 const R = [
 {id:"aperitif", nom:"Petits trucs apéro", repas:"24", plat:"Apéro", emoji:"🥕", temps:"25 min",
- ing:[{t:"Planche",l:["Tarte fine aux oignons en carrés (voir recette)","Toasts au saumon (voir recette)","Mayonnaise maison (voir recette)","4 carottes en bâtonnets","1 concombre en bâtonnets","1 botte de radis","250 g de tomates cerises","2 pots d'olives","1 paquet de chips ou crackers","1 sachet de cacahuètes ou noix de cajou"]}],
- steps:["Éplucher et couper carottes et concombre en bâtonnets de 8 cm. Laver les radis en gardant un peu de fanes, laver les tomates cerises.","Garder les crudités au frais sous un torchon humide.","Au moment de l'apéro : la mayonnaise dans un bol au centre, crudités autour, olives et chips dans des coupelles, la tarte en carrés sur une planche."],
+ ing:[{t:"Planche",l:["Tarte fine aux oignons en carrés (voir recette)","Toasts au saumon (voir recette)","Mayonnaise maison (voir recette)","5 carottes en bâtonnets","2 bottes de radis","2 pots d'olives","1 paquet de chips ou crackers","1 sachet de cacahuètes ou noix de cajou"]}],
+ steps:["Éplucher et couper les carottes en bâtonnets de 8 cm. Laver les radis en gardant un peu de fanes.","Garder les crudités au frais sous un torchon humide.","Au moment de l'apéro : la mayonnaise dans un bol au centre, crudités autour, olives et chips dans des coupelles, la tarte en carrés sur une planche."],
  tip:"Le reste de tarte aux oignons sert pour l'apéro du 25 (5 min au four)."},
 {id:"tarte-oignons", nom:"Tarte fine aux oignons & emmental (pâte à pâté)", repas:"24", plat:"Apéro", emoji:"🧅", temps:"30 min + 8 h de repos + 1 h de four",
  ing:[{t:"Pâte à pâté (la veille)",l:["Eau : 75 g","Vinaigre blanc : 1,5 c. à soupe","Beurre doux pommade : 240 g","Sel : 10 g + ¾ c. à café","Sucre : ¾ c. à café","Jaune d'œuf : 1 gros (ou 2 petits)","Farine : 260 g","Fécule : 135 g"]},{t:"Garniture",l:["Oignons doux : 900 g (environ 6)","Emmental râpé : 450 g","Huile d'arachide : 105 g","Thym frais, sel, poivre"]}],
@@ -349,9 +349,9 @@ const R = [
 {id:"mont-dor", nom:"Mont d'Or au four & pommes de terre grenaille", repas:"24", plat:"Plat", emoji:"🧀", temps:"10 min + 30 min de four",
  ing:[{t:"Ingrédients",l:["2 Mont d'Or (environ 500 g chacun, dans leur boîte en bois)","2 kg de pommes de terre grenaille","2 gousses d'ail","10 cl de vin blanc de Savoie (ou blanc sec)","Poivre, quelques brins de thym","1 bocal de cornichons"]}],
  steps:["Laver les grenailles, les mettre dans une casserole d'eau froide salée. Cuire 20 à 25 min après ébullition (la pointe du couteau doit entrer seule). Égoutter, garder au chaud couvert.","Préchauffer le four à 200 °C. Retirer le plastique des Mont d'Or, garder la boîte, l'entourer de papier alu (la boîte ne brûle pas).","Entailler la croûte, glisser les lamelles d'ail, verser 5 cl de vin par fromage, poivrer, un brin de thym.","Four <b>25 à 30 min</b>, jusqu'à ce que ce soit bien coulant et un peu doré.","Au centre de la table : chacun nappe ses pommes de terre à la cuillère. Cornichons à côté."]},
-{id:"salade-fromage", nom:"Salade verte & plateaux de fromages", repas:"24 25", plat:"Fromage", emoji:"🥗", temps:"10 min",
- ing:[{t:"Salade (par repas)",l:["1 salade (laitue le 24, frisée ou batavia le 25)","3 c. à soupe d'huile d'olive","1 c. à soupe de vinaigre de vin","1 c. à café de moutarde","Sel, poivre"]},{t:"Plateau du 24 (léger, après le Mont d'Or)",l:["Comté","Bûche de chèvre","Bleu (Roquefort ou Fourme d'Ambert)"]},{t:"Plateau du 25",l:["Brie de Meaux","Tomme de Savoie","Le reste du comté et du bleu"]},{t:"Pain",l:["Baguettes achetées le jour même"]}],
- steps:["Le matin : laver la salade, l'essorer, la garder au frigo dans un torchon propre.","Sortir les fromages 1 h avant : c'est là qu'ils ont le plus de goût.","Vinaigrette au fond du saladier, salade par-dessus, on mélange seulement au moment de servir.","Compter 60 à 80 g de fromage par personne et par repas."]},
+{id:"salade-fromage", nom:"Salade verte (24 et 25) & plateau de fromages (25)", repas:"24 25", plat:"Fromage", emoji:"🥗", temps:"10 min",
+ ing:[{t:"Salade (par repas)",l:["1 salade (laitue le 24, frisée ou batavia le 25)","3 c. à soupe d'huile d'olive","1 c. à soupe de vinaigre de vin","1 c. à café de moutarde","Sel, poivre"]},{t:"Plateau du 25 (le 24, le Mont d'Or suffit)",l:["Brie de Meaux","Tomme de Savoie","Comté","Bleu (Roquefort ou Fourme d'Ambert)"]},{t:"Pain",l:["Baguettes achetées le jour même"]}],
+ steps:["Le matin : laver la salade, l'essorer, la garder au frigo dans un torchon propre.","Sortir les fromages 1 h avant : c'est là qu'ils ont le plus de goût.","Vinaigrette au fond du saladier, salade par-dessus, on mélange seulement au moment de servir.","Compter 60 à 80 g de fromage par personne."]},
 {id:"tatin-echalote", nom:"Tartes tatin d'échalote individuelles, mâche & copeaux de parmesan", repas:"25", plat:"Entrée", emoji:"🥧", temps:"40 min + 25 min de four",
  ing:[{t:"Tatins",l:["800 g d'échalotes (environ 21, 3 par personne)","40 g de beurre (+ pour les ramequins)","2 c. à soupe de sucre","3 c. à soupe de vinaigre balsamique","4 brins de thym","Sel, poivre","2 pâtes feuilletées rondes"]},{t:"Salade",l:["200 g de mâche","70 g de parmesan en copeaux (à l'éplucheur)","4 c. à soupe d'huile d'olive + 1 c. à soupe de balsamique"]},{t:"Matériel",l:["Les 7 ramequins des œufs cocotte (ou un moule à muffins)"]}],
  steps:["Éplucher les échalotes, les couper en deux dans la longueur.","Dans une grande poêle, faire fondre beurre et sucre jusqu'à caramel blond. Poser les échalotes face coupée dessous, ajouter thym, sel, poivre. 10 min à feu moyen.","Déglacer au balsamique, couvrir et cuire encore 10 min jusqu'à ce qu'elles soient fondantes.","Beurrer les ramequins (un disque de papier cuisson au fond aide au démoulage). Ranger les échalotes face coupée vers le bas, napper du jus.","Découper 7 disques de pâte un peu plus grands que les ramequins (un bol de 10–11 cm), couvrir, rentrer les bords à l'intérieur, piquer. Frigo jusqu'à la cuisson.","Four <b>180 °C, 20 à 25 min</b>, jusqu'à pâte bien dorée.","Attendre 2 min, retourner sur l'assiette. Entourer de mâche assaisonnée et de copeaux de parmesan."]},
@@ -368,8 +368,8 @@ const R = [
  tip:"Servie avec le <a href='#r-jus'>jus maison</a>.",
  src:"Instagram les_tips_de_cam, base 6 personnes x1,2."},
 {id:"feuillete-saumon", nom:"Feuilleté au saumon", repas:"24", plat:"Plat", emoji:"🐠", temps:"40 min + 30 min de froid + 30 min de four",
- ing:[{t:"Ingrédients",l:["800 g de filet de saumon sans peau, en 1 pièce (demander au poissonnier d'enlever les arêtes)","2 pâtes feuilletées rectangulaires","300 g de pousses d'épinards","150 g de fromage frais (type St Môret)","1 échalote","½ bouquet d'aneth","Zeste d'½ citron","10 g de beurre","1 jaune d'œuf","Sel, poivre"]}],
- steps:["<b>Garniture (l'après-midi) :</b> faire fondre l'échalote ciselée dans le beurre, ajouter les épinards, 3 min jusqu'à ce qu'ils tombent. Égoutter et <b>presser très fort</b> (sinon la pâte du dessous sera molle). Refroidir.","Mélanger le fromage frais avec l'aneth ciselé, le zeste de citron, sel et poivre.","<b>Montage :</b> poser une pâte sur une plaque avec papier cuisson. Étaler la moitié du fromage au centre, sur la taille du saumon, puis les épinards.","Poser le saumon assaisonné (sel, poivre), couvrir du reste de fromage.","Couvrir avec la seconde pâte, bien souder les bords à la fourchette, couper l'excédent. Dessiner des écailles avec la pointe d'une petite cuillère. <b>Au frigo minimum 30 min</b>.","Dorer au jaune d'œuf, faire 2 petites cheminées. Four <b>200 °C, 30 min</b>, jusqu'à pâte bien dorée.","Laisser reposer 5 min, trancher au couteau-scie."],
+ ing:[{t:"Ingrédients",l:["800 g de filet de saumon sans peau, en 1 pièce (demander au poissonnier d'enlever les arêtes)","2 pâtes feuilletées rectangulaires","2 poireaux (≈600 g)","150 g de fromage frais (type St Môret)","1 échalote","½ bouquet d'aneth","Zeste d'½ citron","20 g de beurre","1 jaune d'œuf","Sel, poivre"]}],
+ steps:["<b>Garniture (l'après-midi) :</b> émincer finement les poireaux (le blanc et un peu de vert), les faire fondre avec l'échalote ciselée dans le beurre, à couvert et à feu doux, 15 min, sans coloration. Saler. Égoutter et <b>presser très fort</b> (sinon la pâte du dessous sera molle). Refroidir.","Mélanger le fromage frais avec l'aneth ciselé, le zeste de citron, sel et poivre.","<b>Montage :</b> poser une pâte sur une plaque avec papier cuisson. Étaler la moitié du fromage au centre, sur la taille du saumon, puis la fondue de poireaux.","Poser le saumon assaisonné (sel, poivre), couvrir du reste de fromage.","Couvrir avec la seconde pâte, bien souder les bords à la fourchette, couper l'excédent. Dessiner des écailles avec la pointe d'une petite cuillère. <b>Au frigo minimum 30 min</b>.","Dorer au jaune d'œuf, faire 2 petites cheminées. Four <b>200 °C, 30 min</b>, jusqu'à pâte bien dorée.","Laisser reposer 5 min, trancher au couteau-scie."],
  tip:"Une tranche de 2 à 3 cm par personne suffit : il est servi avec le Mont d'Or et la tourte."},
 {id:"huitres", nom:"Huîtres & vinaigre à l'échalote", repas:"24 25", plat:"Entrée", emoji:"🦪", temps:"25 min d'ouverture par repas (à deux)",
  ing:[{t:"Pour les 2 repas (6 huîtres par personne et par repas)",l:["14 douzaines d'huîtres creuses n°3 (7 douzaines par repas), à récupérer le 24 à 11 h 30","4 citrons","1 pain de seigle","250 g de beurre demi-sel"]},{t:"Vinaigre à l'échalote (pour les 2 jours)",l:["2 échalotes","10 cl de vinaigre de vin rouge","Poivre du moulin"]},{t:"Matériel",l:["2 couteaux à huîtres","1 torchon épais ou un gant","Grands plats + gros sel ou glace pilée pour les caler"]}],
@@ -394,7 +394,7 @@ const RID = Object.fromEntries(R.map(r=>[r.id,r]));
 /* ===================== MENUS ===================== */
 const MENUS = [
  {when:"Mercredi 24 décembre · soir", titre:"Le réveillon", items:[
-  ["Apéro","aperitif","Petits trucs apéro : crudités, olives, carrés de tarte aux oignons"],
+  ["Apéro","aperitif","Petits trucs apéro : carottes et radis, olives, carrés de tarte aux oignons"],
   ["Apéro","mayo","Mayonnaise maison"],
   ["Apéro","toasts-saumon","Toasts au saumon"],
   ["Apéro","tarte-oignons","Tarte fine aux oignons (pâte à pâté)"],
@@ -405,7 +405,7 @@ const MENUS = [
   ["Plat","feuillete-saumon","Feuilleté au saumon"],
   ["Plat","tourte","Tourte feuilletée aux légumes"],
   ["Plat","jus","… et son jus maison"],
-  ["Fromage","salade-fromage","Salade & plateau de fromages"],
+  ["Salade","salade-fromage","Salade verte (le Mont d'Or tient lieu de fromage)"],
   ["Boisson","","🥂 Champagne à l'apéro, vin blanc de Savoie, vin rouge"]]},
  {when:"Jeudi 25 décembre · midi", titre:"Le déjeuner de Noël", items:[
   ["Apéro","","🥂 Champagne (la bouteille de la sauce) & reste de tarte aux oignons"],
@@ -435,7 +435,7 @@ const DAYS = [
   {t:"10:00", h:"Laver les salades et équeuter les haricots", p:"Salades essorées dans un torchon au frigo (pour le 24 et le 25). Haricots équeutés en boîte, au frigo.", rec:["salade-fromage","haricots"]},
   {t:"11:00", h:"Farce de la tourte", p:"Butternut rôtie 30 min à 200 °C, légumes, crème. Elle doit <b>refroidir complètement</b>, puis frigo.", rec:["tourte"], tags:["oven","wait"], cls:"wait"},
   {t:"11:30", h:"🦪 Aller chercher les huîtres", p:"14 douzaines pour les 2 repas. Au retour : à plat, au frais (5–10 °C), sous un torchon humide, jamais dans l'eau.", rec:["huitres"]},
-  {t:"13:30", h:"Garniture du feuilleté au saumon", p:"Épinards tombés et bien essorés, fromage frais à l'aneth. Laisser refroidir.", rec:["feuillete-saumon"], tags:["wait"]},
+  {t:"13:30", h:"Garniture du feuilleté au saumon", p:"Fondue de poireaux bien égouttée, fromage frais à l'aneth. Laisser refroidir.", rec:["feuillete-saumon"], tags:["wait"]},
   {t:"14:00", h:"Dresser la table", p:"Chemin, branches, guirlande, oranges, photophores, serviettes sapin, étiquettes.", rec:["deco"]},
   {t:"15:30", h:"Vinaigre à l'échalote", p:"5 min, pour les deux jours. Au frais.", rec:["huitres"]},
   {t:"16:00", h:"Monter la tourte et le feuilleté", p:"Les deux sur plaque, bords soudés, décor au couteau. <b>Au frigo jusqu'à la cuisson</b> : la pâte doit rester froide.", rec:["tourte","feuillete-saumon"], tags:["wait"], cls:"wait"},
@@ -453,9 +453,9 @@ const DAYS = [
   {t:"19:45", h:"🦪 Ouvrir les huîtres (7 douzaines)", p:"À deux, ~25 min, pendant l'apéro. Vider la première eau, caler sur gros sel ou glace, au frais.", rec:["huitres"]},
   {t:"20:00", h:"Lancer les entrées", p:"Casser les œufs dans les ramequins, bain-marie 10–12 min à 180 °C. Bouchées 8 min sur l'autre grille. Réchauffer la garniture à feu doux. Allumer le feu sous les grenailles.", rec:["oeuf-cocotte","vol-au-vent","mont-dor"], tags:["oven"]},
   {t:"20:15", h:"🍽️ Entrées servies", p:"Huîtres, œufs cocotte + mouillettes, vol-au-vent.", cls:"party"},
-  {t:"20:20", h:"Mont d'Or + feuilleté au four", p:"Four à 200 °C : Mont d'Or 25 à 30 min, feuilleté au saumon 30 min (dorer au jaune juste avant). À 20 h 40, glisser la tourte 10 min pour la réchauffer. Réchauffer le jus, puis miso + beurre hors du feu. Les grenailles finissent de cuire. Sortir les fromages du plateau.", rec:["mont-dor","feuillete-saumon","tourte","jus","salade-fromage"], tags:["oven","wait"], cls:"wait"},
+  {t:"20:20", h:"Mont d'Or + feuilleté au four", p:"Four à 200 °C : Mont d'Or 25 à 30 min, feuilleté au saumon 30 min (dorer au jaune juste avant). À 20 h 40, glisser la tourte 10 min pour la réchauffer. Réchauffer le jus, puis miso + beurre hors du feu. Les grenailles finissent de cuire.", rec:["mont-dor","feuillete-saumon","tourte","jus"], tags:["oven","wait"], cls:"wait"},
   {t:"20:50", h:"🧀 Plat servi", p:"Mont d'Or & grenailles avec les cornichons, feuilleté au saumon, tourte et son jus.", cls:"party"},
-  {t:"21:30", h:"🥗 Salade & plateau de fromages", rec:["salade-fromage"], cls:"party"},
+  {t:"21:30", h:"🥗 Salade verte", rec:["salade-fromage"], cls:"party"},
   {t:"Avant de dormir", h:"Préparer demain", p:"Champagne du 25 et vin blanc au frigo. Laver les 7 ramequins (pour les tatins)."}
  ]},
  {d:"Jeudi 25 décembre", sub:"Déjeuner · apéro à 12 h 30 · presque tout à 180 °C", who:"both", steps:[
@@ -485,11 +485,9 @@ const SHOP = [
   ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, jus, boulangères, haricots",0,1.60,.6],
   ["Champignons de Paris bruns","1,4 kg","vol-au-vent 725 g, tourte 500 g, jus 180 g",0,8.40,1],
   ["Butternut","1 grosse (≈1 kg)","tourte",0,2.50,1],
-  ["Poireau","1 gros","tourte",0,1.00,1],
-  ["Carottes","5","crudités 4, jus 1",0,.80,1],
-  ["Concombre","1","crudités",0,1.00,1],
-  ["Radis","1 botte","crudités",0,1.50,1],
-  ["Tomates cerises","250 g","crudités",0,2.00,1],
+  ["Poireaux","3 (1 gros + 2, ≈1 kg)","tourte 1, feuilleté au saumon 2",0,3.00,1],
+  ["Carottes","6","crudités 5, jus 1",0,1.00,1],
+  ["Radis","2 bottes","crudités",0,3.00,1],
   ["Pommes de terre agria","1,5 kg","boulangères",0,2.00,0],
   ["Pommes de terre grenaille","2 kg","Mont d'Or",0,4.50,1],
   ["Haricots verts extra-fins","1,2 kg (frais ou surgelés)","poêlée",0,6.00,0],
@@ -499,7 +497,6 @@ const SHOP = [
   ["Persil plat","2 gros bouquets","vol-au-vent, haricots",0,2.00,.5],
   ["Thym frais","2 bottes","tarte, tourte, jus, tatins, Mont d'Or",0,2.00,.8],
   ["Aneth","2 bouquets","toasts, feuilleté, saumon",0,2.00,.67],
-  ["Pousses d'épinards","300 g","feuilleté au saumon",0,2.80,1],
   ["Ciboulette","1 bouquet","œufs cocotte",0,1.00,1],
   ["Laurier","2 feuilles","jus",1,.50,1],
   ["Oranges","2","déco (oranges séchées)",0,0,.5]
@@ -519,9 +516,8 @@ const SHOP = [
  ]},
  {r:"🧀 Fromages", l:[
   ["Mont d'Or","2 × ~500 g","plat du 24",0,21.00,1],
-  ["Comté","600 g","tourte 50 g + plateaux",0,12.00,.6],
-  ["Bûche de chèvre","250 g","plateau du 24",0,3.00,1],
-  ["Bleu (Roquefort ou Fourme d'Ambert)","250 g","plateaux",0,6.20,.5],
+  ["Comté","300 g","tourte 50 g + plateau du 25",0,6.00,.17],
+  ["Bleu (Roquefort ou Fourme d'Ambert)","250 g","plateau du 25",0,6.20,0],
   ["Brie de Meaux","≈400 g","plateau du 25",0,6.40,0],
   ["Tomme de Savoie","300 g","plateau du 25",0,4.80,0]
  ]},
@@ -706,7 +702,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); 
 // mini frise (se remplit avec l'heure, heure de Paris)
 const MF = [
  ["Avant","Courses","2026-12-22T10:00"],["","Pâte","2026-12-23T18:00"],["","Farce","2026-12-24T11:00"],["","Huîtres","2026-12-24T11:30"],["","Table","2026-12-24T14:00"],["","Tarte","2026-12-24T17:00"],
- ["🌙 24 soir","Apéro","2026-12-24T19:30"],["","Entrées","2026-12-24T20:15"],["","Plat","2026-12-24T20:50"],["","Fromage","2026-12-24T21:30"],
+ ["🌙 24 soir","Apéro","2026-12-24T19:30"],["","Entrées","2026-12-24T20:15"],["","Plat","2026-12-24T20:50"],["","Salade","2026-12-24T21:30"],
  ["☀️ 25 midi","Cuisine","2026-12-25T10:00"],["","Apéro","2026-12-25T12:30"],["","Entrée","2026-12-25T13:00"],["","Plat","2026-12-25T13:35"],["","Fromage","2026-12-25T14:30"]
 ].map(([g,l,t])=>({g,l,t:new Date(t+":00+01:00")}));
 const fmt = d => d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h");
