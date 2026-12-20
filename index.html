@@ -350,6 +350,10 @@ const R = [
  ing:[{t:"Ingrédients",l:["800 g de filet de saumon sans peau, en 1 pièce (demander au poissonnier d'enlever les arêtes)","2 pâtes feuilletées rectangulaires","300 g de pousses d'épinards","150 g de fromage frais (type St Môret)","1 échalote","½ bouquet d'aneth","Zeste d'½ citron","10 g de beurre","1 jaune d'œuf","Sel, poivre"]}],
  steps:["<b>Garniture (l'après-midi) :</b> faire fondre l'échalote ciselée dans le beurre, ajouter les épinards, 3 min jusqu'à ce qu'ils tombent. Égoutter et <b>presser très fort</b> (sinon la pâte du dessous sera molle). Refroidir.","Mélanger le fromage frais avec l'aneth ciselé, le zeste de citron, sel et poivre.","<b>Montage :</b> poser une pâte sur une plaque avec papier cuisson. Étaler la moitié du fromage au centre, sur la taille du saumon, puis les épinards.","Poser le saumon assaisonné (sel, poivre), couvrir du reste de fromage.","Couvrir avec la seconde pâte, bien souder les bords à la fourchette, couper l'excédent. Dessiner des écailles avec la pointe d'une petite cuillère. <b>Au frigo minimum 30 min</b>.","Dorer au jaune d'œuf, faire 2 petites cheminées. Four <b>200 °C, 30 min</b>, jusqu'à pâte bien dorée.","Laisser reposer 5 min, trancher au couteau-scie."],
  tip:"Une tranche de 2 à 3 cm par personne suffit : il est servi avec le Mont d'Or et la tourte."},
+{id:"huitres", nom:"Huîtres & vinaigre à l'échalote", repas:"24 25", plat:"Entrée", emoji:"🦪", temps:"25 min d'ouverture par repas (à deux)",
+ ing:[{t:"Pour les 2 repas (6 huîtres par personne et par repas)",l:["14 douzaines d'huîtres creuses n°3 (7 douzaines par repas), à récupérer le 24 à 11 h 30","4 citrons","1 pain de seigle","250 g de beurre demi-sel"]},{t:"Vinaigre à l'échalote (pour les 2 jours)",l:["2 échalotes","10 cl de vinaigre de vin rouge","Poivre du moulin"]},{t:"Matériel",l:["2 couteaux à huîtres","1 torchon épais ou un gant","Grands plats + gros sel ou glace pilée pour les caler"]}],
+ steps:["<b>Conservation (24 → 25) :</b> bourriche fermée, à plat (côté creux en bas), dans un endroit frais entre 5 et 10 °C (garage, cellier, bas du frigo), couverte d'un torchon humide. <b>Jamais dans l'eau.</b>","<b>Vinaigre :</b> ciseler très finement les échalotes, couvrir de vinaigre, poivrer. Au frais ; il sert pour les deux jours.","<b>Ouvrir :</b> huître dans le torchon, côté plat en haut, charnière vers toi. Glisser la lame sur le côté droit, aux 2/3 de la longueur, couper le muscle en raclant sous le couvercle, puis retirer le couvercle.","Vider la première eau : l'huître en refait une plus douce en 10 à 15 min. C'est pour ça qu'on ouvre 15 à 30 min avant de servir.","Jeter toute huître déjà ouverte qui ne se referme pas quand on la touche, ou qui sent mauvais.","Servir calées sur du gros sel ou de la glace, avec citron, vinaigre à l'échalote, pain de seigle beurré."],
+ tip:"À deux, une personne ouvre pendant que l'autre s'occupe de l'apéro : 42 huîtres prennent environ 25 min."},
 {id:"jus", nom:"Jus maison (pour la tourte)", repas:"24", plat:"Plat", emoji:"🥣", temps:"45 min",
  ing:[{t:"Jus",l:["1 carotte","180 g de champignons","1 oignon","2 gousses d'ail","2 c. à soupe de concentré de tomate","2 c. à soupe de farine","70 ml de vin rouge","600 ml d'eau","1 c. à soupe de sauce soja","1 c. à soupe de moutarde","2 c. à café bombées de miso","20 g de beurre","2 feuilles de laurier et du thym"]}],
  steps:["Émincer la carotte, les champignons, l'oignon et l'ail, puis les faire dorer 10 min dans une casserole.","Ajouter le concentré de tomate et la farine, puis cuire 1 min.","Déglacer au vin rouge, puis ajouter l'eau, la sauce soja, la moutarde, le laurier et le thym.","Laisser réduire de moitié en 20 à 25 min, puis filtrer. <b>Se garde 3 jours au frigo.</b>","Au moment de servir : réchauffer, puis hors du feu incorporer le miso et le beurre."],
@@ -373,6 +377,7 @@ const MENUS = [
   ["Apéro","mayo","Mayonnaise maison"],
   ["Apéro","toasts-saumon","Toasts au saumon"],
   ["Apéro","tarte-oignons","Tarte fine aux oignons (pâte à pâté)"],
+  ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
   ["Entrée","oeuf-cocotte","Œuf cocotte façon carbo végé"],
   ["Entrée","vol-au-vent","Vol-au-vent aux champignons"],
   ["Plat","mont-dor","Mont d'Or & pommes de terre grenaille"],
@@ -383,6 +388,7 @@ const MENUS = [
   ["Boisson","","🥂 Champagne à l'apéro, vin blanc du Jura, vin rouge"]]},
  {when:"Jeudi 25 décembre · midi", titre:"Le déjeuner de Noël", items:[
   ["Apéro","","🥂 Champagne & reste de tarte aux oignons"],
+  ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
   ["Entrée","tatin-echalote","Tatin d'échalote individuelle, mâche & copeaux de parmesan"],
   ["Plat","saumon-champagne","Saumon au champagne"],
   ["Plat","boulangeres","Pommes boulangères"],
@@ -395,7 +401,7 @@ const MENUS = [
 const DAYS = [
  {d:"Lundi 21 / mardi 22 décembre", sub:"Les courses qui se gardent", who:"lui", steps:[
   {t:"—", h:"Courses d'épicerie, boissons et déco", p:"Tout ce qui se garde : placard, boissons, pâtes feuilletées, bouchées, déco. Mets les blancs et le champagne du 24 au frais.", rec:[["#courses","🛒 liste de courses"]]},
-  {t:"—", h:"Réserver ce qui part vite", p:"Mont d'Or, pavés de saumon et saumon fumé : réserve-les chez le fromager / poissonnier, à récupérer le 23."}
+  {t:"—", h:"Réserver ce qui part vite", p:"Mont d'Or, pavés de saumon, filet de saumon et saumon fumé : à récupérer le 23. <b>Huîtres : 14 douzaines, à récupérer le 24 à 11 h 30.</b>"}
  ]},
  {d:"Mardi 23 décembre", sub:"La veille : on prend de l'avance", who:"elle", steps:[
   {t:"Matin", h:"Courses du frais", p:"Fruits et légumes, crèmerie, fromages, poisson.", rec:[["#courses","🛒 liste de courses"]]},
@@ -407,8 +413,10 @@ const DAYS = [
  {d:"Mercredi 24 décembre", sub:"Réveillon · apéro à 19 h 30", who:"lui", steps:[
   {t:"10:00", h:"Laver les salades et équeuter les haricots", p:"Salades essorées dans un torchon au frigo (pour le 24 et le 25). Haricots équeutés en boîte, au frigo.", rec:["salade-fromage","haricots"]},
   {t:"11:00", h:"Farce de la tourte", p:"Butternut rôtie 30 min à 200 °C, légumes, crème. Elle doit <b>refroidir complètement</b>, puis frigo.", rec:["tourte"], tags:["oven","wait"], cls:"wait"},
+  {t:"11:30", h:"🦪 Aller chercher les huîtres", p:"14 douzaines pour les 2 repas. Au retour : à plat, au frais (5–10 °C), sous un torchon humide, jamais dans l'eau.", rec:["huitres"]},
   {t:"13:30", h:"Garniture du feuilleté au saumon", p:"Épinards tombés et bien essorés, fromage frais à l'aneth. Laisser refroidir.", rec:["feuillete-saumon"], tags:["wait"]},
   {t:"14:00", h:"Dresser la table", p:"Chemin, branches, guirlande, oranges, photophores, serviettes sapin, étiquettes.", rec:["deco"]},
+  {t:"15:30", h:"Vinaigre à l'échalote", p:"5 min, pour les deux jours. Au frais.", rec:["huitres"]},
   {t:"16:00", h:"Monter la tourte et le feuilleté", p:"Les deux sur plaque, bords soudés, décor au couteau. <b>Au frigo jusqu'à la cuisson</b> : la pâte doit rester froide.", rec:["tourte","feuillete-saumon"], tags:["wait"], cls:"wait"},
   {t:"16:30", h:"Sortir les œufs et la pâte", p:"Les œufs (mayo + cocottes) à température ambiante. La pâte à pâté 15 min avant de l'étaler."},
   {t:"17:00", h:"Tarte aux oignons : garnir et étaler", p:"Oignons émincés finement, mélangés à l'emmental, l'huile et le thym. Étaler la pâte, garnir.", rec:["tarte-oignons"]},
@@ -421,8 +429,9 @@ const DAYS = [
   {t:"18:45", h:"Toasts au saumon", p:"20 min, filmés au frigo.", rec:["toasts-saumon"]},
   {t:"19:10", h:"Tout prêt pour le plat", p:"Mont d'Or emballés d'alu avec ail et vin. Grenailles lavées dans la casserole d'eau froide salée. Baguette coupée en mouillettes. Jus de la tourte dans une petite casserole.", rec:["mont-dor","jus"]},
   {t:"19:30", h:"🥂 Apéro !", p:"Champagne, carrés de tarte, toasts, crudités-mayo, olives.", rec:["aperitif"], cls:"party"},
+  {t:"19:45", h:"🦪 Ouvrir les huîtres (7 douzaines)", p:"À deux, ~25 min, pendant l'apéro. Vider la première eau, caler sur gros sel ou glace, au frais.", rec:["huitres"]},
   {t:"20:00", h:"Lancer les entrées", p:"Casser les œufs dans les ramequins, bain-marie 10–12 min à 180 °C. Bouchées 8 min sur l'autre grille. Réchauffer la garniture à feu doux. Allumer le feu sous les grenailles.", rec:["oeuf-cocotte","vol-au-vent","mont-dor"], tags:["oven"]},
-  {t:"20:15", h:"🍽️ Entrées servies", p:"Œufs cocotte + mouillettes, vol-au-vent.", cls:"party"},
+  {t:"20:15", h:"🍽️ Entrées servies", p:"Huîtres, œufs cocotte + mouillettes, vol-au-vent.", cls:"party"},
   {t:"20:20", h:"Mont d'Or + feuilleté au four", p:"Four à 200 °C : Mont d'Or 25 à 30 min, feuilleté au saumon 30 min (dorer au jaune juste avant). À 20 h 40, glisser la tourte 10 min pour la réchauffer. Réchauffer le jus, puis miso + beurre hors du feu. Les grenailles finissent de cuire. Sortir les fromages du plateau.", rec:["mont-dor","feuillete-saumon","tourte","jus","salade-fromage"], tags:["oven","wait"], cls:"wait"},
   {t:"20:50", h:"🧀 Plat servi", p:"Mont d'Or & grenailles avec les cornichons, feuilleté au saumon, tourte et son jus.", cls:"party"},
   {t:"21:30", h:"🥗 Salade & plateau de fromages", rec:["salade-fromage"], cls:"party"},
@@ -437,7 +446,8 @@ const DAYS = [
   {t:"12:15", h:"Tarte aux oignons de l'apéro", p:"Glisser le reste de tarte 5 min au four, à côté des boulangères.", rec:["tarte-oignons"], tags:["oven"]},
   {t:"12:30", h:"🥂 Apéro au champagne", p:"Reste de tarte aux oignons, olives.", cls:"party"},
   {t:"12:35", h:"Tatins au four : 180 °C, 20–25 min", p:"Boulangères : vérifier au couteau, les sortir et couvrir quand elles sont cuites (~12 h 45). Sortir le saumon du frigo.", rec:["tatin-echalote","boulangeres","saumon-champagne"], tags:["oven"]},
-  {t:"13:00", h:"🥧 Entrée servie", p:"Tatins retournés sur la mâche, copeaux de parmesan.", rec:["tatin-echalote"], cls:"party"},
+  {t:"12:35", h:"🦪 Ouvrir les huîtres (7 douzaines)", p:"À deux, ~25 min, pendant l'apéro. Vider la première eau, caler sur gros sel ou glace.", rec:["huitres"]},
+  {t:"13:00", h:"🥧 Entrées servies", p:"Huîtres avec citron, vinaigre à l'échalote et pain de seigle beurré. Tatins retournés sur la mâche, copeaux de parmesan.", rec:["tatin-echalote"], cls:"party"},
   {t:"13:20", h:"Le coup de feu du plat", p:"Saumon au four 12–15 min ; les boulangères réchauffent 10 min à côté. Finir la sauce champagne. Poêler les haricots ail-persil. Sortir les fromages.", rec:["saumon-champagne","haricots","boulangeres"], tags:["oven"]},
   {t:"13:35", h:"🍾 Plat servi", p:"Saumon sauce champagne, pommes boulangères, haricots.", cls:"party"},
   {t:"14:30", h:"🥗 Salade & plateau de fromages", rec:["salade-fromage"], cls:"party"}
@@ -450,7 +460,7 @@ const SHOP = [
  {r:"🥬 Fruits & légumes", l:[
   ["Oignons doux (type Cévennes)","900 g (≈6)","tarte aux oignons"],
   ["Oignons jaunes","8 (≈1 kg)","vol-au-vent 2, tourte 1, jus 1, boulangères 4"],
-  ["Échalotes","1,1 kg (≈27)","tatins 21, saumon 3, vol-au-vent 2, feuilleté 1"],
+  ["Échalotes","1,2 kg (≈29)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1"],
   ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, jus, boulangères, haricots"],
   ["Champignons de Paris bruns","1,2 kg","vol-au-vent 525 g, tourte 500 g, jus 180 g"],
   ["Girolles ou cèpes","200 g (ou 300 g surgelés)","vol-au-vent"],
@@ -465,7 +475,7 @@ const SHOP = [
   ["Haricots verts extra-fins","1,2 kg (frais ou surgelés)","poêlée"],
   ["Mâche","200 g","tatins"],
   ["Salades","2 (laitue + frisée ou batavia)","salade du 24 et du 25"],
-  ["Citrons","2","toasts, saumon"],
+  ["Citrons","6","huîtres 4, toasts, saumon"],
   ["Persil plat","2 gros bouquets","vol-au-vent, haricots"],
   ["Thym frais","2 bottes","tarte, tourte, jus, tatins, Mont d'Or"],
   ["Aneth","2 bouquets","toasts, feuilleté, saumon"],
@@ -477,6 +487,7 @@ const SHOP = [
  {r:"🧈 Crèmerie, œufs & frais", l:[
   ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune + marge"],
   ["Beurre doux","750 g (3 plaquettes)","pâte 240 g, boulangères 90 g, + toutes les cuissons"],
+  ["Beurre demi-sel","250 g","pain de seigle des huîtres"],
   ["Crème liquide entière","70 cl","œufs cocotte 20 cl, saumon 30 cl, tourte 12 cl"],
   ["Crème fraîche épaisse","40 cl","vol-au-vent (35 cl)"],
   ["Fromage frais (type St Môret)","300 g","toasts 150 g, feuilleté 150 g"],
@@ -495,6 +506,7 @@ const SHOP = [
   ["Tomme de Savoie","300 g","plateau du 25"]
  ]},
  {r:"🐟 Poisson", l:[
+  ["Huîtres creuses n°3","14 douzaines (7 par repas)","à récupérer le 24 à 11 h 30 (à réserver)"],
   ["Saumon fumé","200 g","toasts"],
   ["Pavés de saumon sans peau","7 (≈1,05 kg)","saumon au champagne (25)"],
   ["Filet de saumon sans peau, en 1 pièce","800 g","feuilleté au saumon (24)"]
@@ -502,6 +514,7 @@ const SHOP = [
  {r:"🥖 Boulangerie", l:[
   ["Baguettes","3 le 24 + 3 le 25","mouillettes, fromages, table"],
   ["Pain de mie","1 paquet","toasts (7 tranches)"],
+  ["Pain de seigle","1","huîtres (les 2 jours)"],
   ["Bouchées feuilletées (vol-au-vent)","7","vol-au-vent"]
  ]},
  {r:"🥫 Épicerie", l:[
@@ -530,7 +543,7 @@ const SHOP = [
  {r:"🍾 Boissons", l:[
   ["Champagne brut","3 bouteilles","1 apéro du 24, 1 apéro du 25, 1 pour la sauce du saumon"],
   ["Vin blanc du Jura (savagnin ou chardonnay)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat)"],
-  ["Vin blanc sec (Muscadet ou Chablis)","2 bouteilles","avec le saumon le 25"],
+  ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25"],
   ["Vin rouge","2 bouteilles","fromages des 2 repas + 70 ml pour le jus"],
   ["Eau plate","6 × 1,5 L","les 2 repas"],
   ["Eau gazeuse","4 × 1 L","les 2 repas"],
@@ -546,6 +559,7 @@ const SHOP = [
   ["Guirlande LED à piles","1 (2–3 m)","dans les branches"],
   ["Branches de sapin ou d'eucalyptus","1 belle brassée","jardin ou fleuriste"],
   ["Pommes de pin","10","à ramasser en balade"],
+  ["Couteaux à huîtres","2","ouverture à deux",1],
   ["Étiquettes kraft + ficelle","7","porte-noms"],
   ["Bâtons de cannelle","7","porte-noms"],
   ["Papillotes","1 sachet","1 par assiette"]
@@ -626,7 +640,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); 
 
 // mini frise (se remplit avec l'heure, heure de Paris)
 const MF = [
- ["Avant","Courses","2026-12-22T10:00"],["","Pâte","2026-12-23T18:00"],["","Farce","2026-12-24T11:00"],["","Table","2026-12-24T14:00"],["","Tarte","2026-12-24T17:00"],
+ ["Avant","Courses","2026-12-22T10:00"],["","Pâte","2026-12-23T18:00"],["","Farce","2026-12-24T11:00"],["","Huîtres","2026-12-24T11:30"],["","Table","2026-12-24T14:00"],["","Tarte","2026-12-24T17:00"],
  ["🌙 24 soir","Apéro","2026-12-24T19:30"],["","Entrées","2026-12-24T20:15"],["","Plat","2026-12-24T20:50"],["","Fromage","2026-12-24T21:30"],
  ["☀️ 25 midi","Cuisine","2026-12-25T10:00"],["","Apéro","2026-12-25T12:30"],["","Entrée","2026-12-25T13:00"],["","Plat","2026-12-25T13:35"],["","Fromage","2026-12-25T14:30"]
 ].map(([g,l,t])=>({g,l,t:new Date(t+":00+01:00")}));
@@ -642,6 +656,7 @@ function mfTick(){
   MF.forEach((s,i)=>{ const el=$("#mf"+i); el.classList.toggle("past",i<idx); el.classList.toggle("now",i===idx); });
   if(idx>=0){ const box=$(".minifrise"), el=$("#mf"+idx); box.scrollLeft = el.offsetLeft - box.clientWidth/2; }
 }
+$(".mf-line").style.left=$(".mf-line").style.right=(50/MF.length)+"%";
 mfTick(); setInterval(mfTick,60000);
 
 // neige
