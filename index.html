@@ -251,12 +251,12 @@ footer svg{width:90px;height:auto}
 </section>
 <section id="budget">
   <div class="sec-title"><span class="ico">💶</span><h2>Le budget</h2></div>
-  <p class="lead">Estimation au prix moyen en supermarché (décembre), produit par produit. Ce qui sert aux deux repas est partagé selon ce qui est mangé chaque jour ; la déco est coupée en deux. Compte ±10 %.</p>
+  <p class="lead">Estimation au prix moyen en supermarché (décembre), produit par produit. Ce qui sert aux deux repas est partagé selon ce qui est mangé chaque jour. La déco de table n'est pas comptée. Compte ±10 %.</p>
   <div class="grid2" id="budgetCards"></div>
 </section>
 <section id="cave">
   <div class="sec-title"><span class="ico">🍷</span><h2>La cave</h2></div>
-  <p class="lead">Plusieurs appellations par vin pour varier et trouver facilement en rayon. Toutes à <b>moins de 15 € la bouteille</b> ; le budget compte le milieu de la fourchette.</p>
+  <p class="lead">Plusieurs appellations par vin pour varier et trouver facilement en rayon. Que des appellations bon marché (budget alcool réduit d'environ 30 %) ; le budget compte le prix visé de chaque carte.</p>
   <div class="grid2" id="caveCards" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))"></div>
 </section>
 <section id="menus">
@@ -342,12 +342,12 @@ const R = [
  ing:[{t:"Ingrédients",l:["7 œufs extra-frais","20 cl de crème liquide entière","70 g de parmesan râpé (ou pecorino)","150 g de tofu fumé (remplace les lardons)","1 c. à soupe de sauce soja","1 noix de beurre (+ pour les ramequins)","Poivre noir concassé (généreux)","½ bouquet de ciboulette","1 baguette pour les mouillettes"]},{t:"Matériel",l:["7 ramequins","1 plat à four pour le bain-marie"]}],
  steps:["<b>L'après-midi :</b> couper le tofu fumé en petits dés, le dorer 5 à 6 min au beurre, déglacer avec la sauce soja.","Mélanger la crème, ⅔ du parmesan et beaucoup de poivre. Pas de sel : parmesan et soja salent déjà.","Beurrer les ramequins, répartir le tofu et 1 c. à soupe de crème. Garder au frais.","<b>Au moment :</b> casser 1 œuf dans chaque ramequin, napper d'1 c. à soupe de crème, parsemer le reste de parmesan.","Poser les ramequins dans le plat, verser 2 cm d'eau chaude. Four <b>180 °C, 10 à 12 min</b> : le blanc est pris, le jaune reste coulant.","Ciboulette, un tour de poivre, mouillettes grillées à côté."]},
 {id:"vol-au-vent", nom:"Vol-au-vent aux champignons", repas:"24", plat:"Entrée", emoji:"🍄", temps:"20 min",
- ing:[{t:"Ingrédients",l:["Champignons bruns de Paris : 525 g","Girolles ou cèpes : 2 belles poignées (~200 g)","Oignons : 2","Gousses d'ail : 4","Crème fraîche : 35 cl","Échalotes : 2 belles","Persil frais : 1 gros bouquet","Maïzena : 2 c. à soupe rases + un peu d'eau froide","Beurre, sel, poivre","Bouchées feuilletées : 7"]}],
- steps:["Faire revenir oignon, ail et échalote émincés dans du beurre, puis ajouter les champignons émincés.","Ajouter girolles ou cèpes, cuire quelques minutes.","Verser la crème, saler, poivrer, ajouter le persil ciselé. Diluer la Maïzena dans l'eau froide et verser petit à petit jusqu'à sauce onctueuse.","Réchauffer les bouchées au four (180 °C, 8 min), garnir généreusement."],
+ ing:[{t:"Ingrédients",l:["Champignons bruns de Paris : 725 g","Oignons : 2","Gousses d'ail : 4","Crème fraîche : 35 cl","Échalotes : 2 belles","Persil frais : 1 gros bouquet","Maïzena : 2 c. à soupe rases + un peu d'eau froide","Beurre, sel, poivre","Bouchées feuilletées : 7"]}],
+ steps:["Faire revenir oignon, ail et échalote émincés dans du beurre, puis ajouter les champignons émincés.","Verser la crème, saler, poivrer, ajouter le persil ciselé. Diluer la Maïzena dans l'eau froide et verser petit à petit jusqu'à sauce onctueuse.","Réchauffer les bouchées au four (180 °C, 8 min), garnir généreusement."],
  tip:"La garniture se fait à l'avance et se réchauffe à feu doux, avec un trait de crème si elle a épaissi.",
  src:"Post Tristan Peugeot, recette pour 4 x1,75."},
 {id:"mont-dor", nom:"Mont d'Or au four & pommes de terre grenaille", repas:"24", plat:"Plat", emoji:"🧀", temps:"10 min + 30 min de four",
- ing:[{t:"Ingrédients",l:["2 Mont d'Or (environ 500 g chacun, dans leur boîte en bois)","2 kg de pommes de terre grenaille","2 gousses d'ail","10 cl de vin blanc du Jura (ou blanc sec)","Poivre, quelques brins de thym","1 bocal de cornichons"]}],
+ ing:[{t:"Ingrédients",l:["2 Mont d'Or (environ 500 g chacun, dans leur boîte en bois)","2 kg de pommes de terre grenaille","2 gousses d'ail","10 cl de vin blanc de Savoie (ou blanc sec)","Poivre, quelques brins de thym","1 bocal de cornichons"]}],
  steps:["Laver les grenailles, les mettre dans une casserole d'eau froide salée. Cuire 20 à 25 min après ébullition (la pointe du couteau doit entrer seule). Égoutter, garder au chaud couvert.","Préchauffer le four à 200 °C. Retirer le plastique des Mont d'Or, garder la boîte, l'entourer de papier alu (la boîte ne brûle pas).","Entailler la croûte, glisser les lamelles d'ail, verser 5 cl de vin par fromage, poivrer, un brin de thym.","Four <b>25 à 30 min</b>, jusqu'à ce que ce soit bien coulant et un peu doré.","Au centre de la table : chacun nappe ses pommes de terre à la cuillère. Cornichons à côté."]},
 {id:"salade-fromage", nom:"Salade verte & plateaux de fromages", repas:"24 25", plat:"Fromage", emoji:"🥗", temps:"10 min",
  ing:[{t:"Salade (par repas)",l:["1 salade (laitue le 24, frisée ou batavia le 25)","3 c. à soupe d'huile d'olive","1 c. à soupe de vinaigre de vin","1 c. à café de moutarde","Sel, poivre"]},{t:"Plateau du 24 (léger, après le Mont d'Or)",l:["Comté","Bûche de chèvre","Bleu (Roquefort ou Fourme d'Ambert)"]},{t:"Plateau du 25",l:["Brie de Meaux","Tomme de Savoie","Le reste du comté et du bleu"]},{t:"Pain",l:["Baguettes achetées le jour même"]}],
@@ -406,7 +406,7 @@ const MENUS = [
   ["Plat","tourte","Tourte feuilletée aux légumes"],
   ["Plat","jus","… et son jus maison"],
   ["Fromage","salade-fromage","Salade & plateau de fromages"],
-  ["Boisson","","🥂 Champagne à l'apéro, vin blanc du Jura, vin rouge"]]},
+  ["Boisson","","🥂 Champagne à l'apéro, vin blanc de Savoie, vin rouge"]]},
  {when:"Jeudi 25 décembre · midi", titre:"Le déjeuner de Noël", items:[
   ["Apéro","","🥂 Champagne (la bouteille de la sauce) & reste de tarte aux oignons"],
   ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
@@ -483,8 +483,7 @@ const SHOP = [
   ["Oignons jaunes","8 (≈1 kg)","vol-au-vent 2, tourte 1, jus 1, boulangères 4",0,1.80,.5],
   ["Échalotes","1,2 kg (≈29)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1",0,6.00,.15],
   ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, jus, boulangères, haricots",0,1.60,.6],
-  ["Champignons de Paris bruns","1,2 kg","vol-au-vent 525 g, tourte 500 g, jus 180 g",0,7.20,1],
-  ["Girolles ou cèpes","200 g (ou 300 g surgelés)","vol-au-vent",0,7.00,1],
+  ["Champignons de Paris bruns","1,4 kg","vol-au-vent 725 g, tourte 500 g, jus 180 g",0,8.40,1],
   ["Butternut","1 grosse (≈1 kg)","tourte",0,2.50,1],
   ["Poireau","1 gros","tourte",0,1.00,1],
   ["Carottes","5","crudités 4, jus 1",0,.80,1],
@@ -503,7 +502,7 @@ const SHOP = [
   ["Pousses d'épinards","300 g","feuilleté au saumon",0,2.80,1],
   ["Ciboulette","1 bouquet","œufs cocotte",0,1.00,1],
   ["Laurier","2 feuilles","jus",1,.50,1],
-  ["Oranges","2","déco (oranges séchées)",0,.80,.5]
+  ["Oranges","2","déco (oranges séchées)",0,0,.5]
  ]},
  {r:"🧈 Crèmerie, œufs & frais", l:[
   ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune + marge",0,6.90,1],
@@ -562,10 +561,10 @@ const SHOP = [
   ["Papier alu, film, papier cuisson","—","Mont d'Or, tatins, restes",1,6.00,.5]
  ]},
  {r:"🍾 Boissons", l:[
-  ["Champagne brut","2 bouteilles","1 apéro du 24 · 1 le 25 : 30 cl pour la sauce, le reste à l'apéro (voir la cave)",0,28.00,.5],
-  ["Vin blanc du Jura (savagnin ou chardonnay)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat) · appellations : voir la cave",0,24.00,1],
-  ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25 · appellations : voir la cave",0,22.50,1/3],
-  ["Vin rouge","2 bouteilles","fromages des 2 repas + 70 ml pour le jus · appellations : voir la cave",0,18.00,.5],
+  ["Champagne brut","2 bouteilles","1 apéro du 24 · 1 le 25 : 30 cl pour la sauce, le reste à l'apéro (voir la cave)",0,24.00,.5],
+  ["Vin blanc de Savoie (ou Mâcon)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat) · appellations : voir la cave",0,16.00,1],
+  ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25 · appellations : voir la cave",0,15.00,1/3],
+  ["Vin rouge","2 bouteilles","fromages des 2 repas + 70 ml pour le jus · appellations : voir la cave",0,10.00,.5],
   ["Eau plate","6 × 1,5 L","les 2 repas",0,2.40,.5],
   ["Eau gazeuse","4 × 1 L","les 2 repas",0,3.20,.5],
   ["Jus de pomme","2 L","sans alcool",0,3.60,.5],
@@ -573,52 +572,43 @@ const SHOP = [
   ["Café, thé, tisane","—","fin de repas",1,4.00,.5]
  ]},
  {r:"🕯️ Déco de table", l:[
-  ["Chemin de table kraft ou lin","1","centre de table",0,5.00,.5],
-  ["Serviettes","14 papier (ou 7 tissu)","pliage sapin, 2 repas",0,3.00,.5],
-  ["Bougies chauffe-plat","12","photophores",0,3.00,.5],
+  ["Chemin de table kraft ou lin","1","centre de table",0,0,.5],
+  ["Serviettes","14 papier (ou 7 tissu)","pliage sapin, 2 repas",0,0,.5],
+  ["Bougies chauffe-plat","12","photophores",0,0,.5],
   ["Photophores (ou verres, bocaux)","4","centre de table",1,0,.5],
-  ["Guirlande LED à piles","1 (2–3 m)","dans les branches",0,8.00,.5],
+  ["Guirlande LED à piles","1 (2–3 m)","dans les branches",0,0,.5],
   ["Branches de sapin ou d'eucalyptus","1 belle brassée","jardin ou fleuriste",0,0,.5],
   ["Pommes de pin","10","à ramasser en balade",0,0,.5],
-  ["Couteaux à huîtres","2","ouverture à deux",1,8.00,.5],
-  ["Étiquettes kraft + ficelle","7","porte-noms",0,3.00,.5],
-  ["Bâtons de cannelle","7","porte-noms",0,2.50,.5],
-  ["Papillotes","1 sachet","1 par assiette",0,5.00,.5]
+  ["Couteaux à huîtres","2","ouverture à deux",1,0,.5],
+  ["Étiquettes kraft + ficelle","7","porte-noms",0,0,.5],
+  ["Bâtons de cannelle","7","porte-noms",0,0,.5],
+  ["Papillotes","1 sachet","1 par assiette",0,0,.5]
  ]}
 ];
 
 /* ===================== CAVE (toutes < 15 € la bouteille) ===================== */
 const CAVE = [
- {t:"🥂 Champagne · 2 bouteilles", n:"1 pour l'apéro du 24. 1 pour le 25 : 30 cl dans la sauce du saumon, le reste (≈4 coupes) à l'apéro.", l:[
-  ["Champagne brut, marque de l'enseigne (Lidl, Leclerc, Intermarché, U…)","11–15 €"],
-  ["Champagne demi-sec, marque de l'enseigne (plus doux, pour ceux qui n'aiment pas le brut)","12–15 €"],
-  ["Si le rayon champagne est vide : Crémant de Loire","6–10 €"],
-  ["… ou Crémant d'Alsace","7–10 €"],
-  ["… ou Crémant de Bourgogne","8–12 €"],
-  ["… ou Crémant du Jura","9–13 €"],
-  ["… ou Blanquette de Limoux","7–10 €"]]},
- {t:"🧀 Blanc pour le Mont d'Or · 2 bouteilles", n:"Un blanc de montagne, un peu gras : il va avec le fromage et 10 cl partent dans le plat.", l:[
-  ["Côtes du Jura chardonnay","10–14 €"],
-  ["Arbois chardonnay","12–15 €"],
-  ["Côtes du Jura « tradition » (chardonnay-savagnin)","12–15 €"],
-  ["Roussette de Savoie","9–12 €"],
-  ["Vin de Savoie Apremont ou Chignin","7–10 €"],
-  ["Mâcon-Villages","8–11 €"]]},
- {t:"🦪 Blanc sec pour les huîtres et le saumon · 3 bouteilles", n:"Sec, vif, salin. Une bouteille le 24, deux le 25.", l:[
-  ["Muscadet Sèvre-et-Maine sur lie (le local)","5–9 €"],
+ {t:"🥂 Champagne · 2 bouteilles · visé 12 €", n:"1 pour l'apéro du 24. 1 pour le 25 : 30 cl dans la sauce du saumon, le reste (≈4 coupes) à l'apéro.", l:[
+  ["Champagne brut, premier prix de l'enseigne (Lidl, Leclerc, Intermarché, U…)","11–13 €"],
+  ["Champagne demi-sec, premier prix de l'enseigne (plus doux)","11–13 €"],
+  ["Si le rayon champagne est vide : Crémant de Loire","6–8 €"],
+  ["… ou Crémant d'Alsace","7–9 €"],
+  ["… ou Blanquette de Limoux","7–9 €"]]},
+ {t:"🧀 Blanc pour le Mont d'Or · 2 bouteilles · visé 8 €", n:"Un blanc de montagne : il va avec le fromage et 10 cl partent dans le plat.", l:[
+  ["Vin de Savoie Apremont","7–9 €"],
+  ["Vin de Savoie Jacquère ou Chignin","6–9 €"],
+  ["Mâcon-Villages","7–9 €"],
+  ["Bourgogne aligoté","7–9 €"]]},
+ {t:"🦪 Blanc sec pour les huîtres et le saumon · 3 bouteilles · visé 5 €", n:"Sec, vif, salin. Une bouteille le 24, deux le 25.", l:[
+  ["Muscadet Sèvre-et-Maine sur lie (le local)","5–7 €"],
   ["Gros-Plant du Pays nantais","4–6 €"],
-  ["Picpoul de Pinet","6–9 €"],
-  ["Entre-deux-Mers","6–8 €"],
-  ["Touraine sauvignon","7–10 €"],
-  ["Quincy ou Reuilly","11–15 €"],
-  ["Petit Chablis","11–15 €"]]},
- {t:"🍷 Rouge pour les fromages · 2 bouteilles", n:"Fruité et pas trop tannique, pour ne pas écraser les fromages. 70 ml partent dans le jus de la tourte.", l:[
-  ["Saumur-Champigny","7–11 €"],
-  ["Chinon ou Bourgueil","8–12 €"],
-  ["Côtes-du-Rhône Villages","7–10 €"],
-  ["Morgon ou Fleurie (cru du Beaujolais)","10–14 €"],
-  ["Bourgogne pinot noir","12–15 €"],
-  ["Côtes de Bourg ou Bordeaux supérieur","7–10 €"]]}
+  ["Entre-deux-Mers","5–7 €"],
+  ["Côtes de Gascogne blanc sec","4–6 €"]]},
+ {t:"🍷 Rouge pour les fromages · 2 bouteilles · visé 5 €", n:"Fruité et pas trop tannique. 70 ml partent dans le jus de la tourte.", l:[
+  ["Côtes-du-Rhône","4–6 €"],
+  ["Saumur ou Anjou rouge","5–7 €"],
+  ["Beaujolais ou Beaujolais-Villages","5–7 €"],
+  ["Bordeaux ou Côtes de Bourg","4–7 €"]]}
 ];
 
 /* ===================== RENDU ===================== */
@@ -687,7 +677,7 @@ $("#budgetCards").innerHTML = BUD.map(b=>`<div class="card"><h3 style="color:var
  <div class="btotal"><span class="big">≈ ${Math.round(b.tot)} €</span><span class="pp">👥 ≈ ${eur(b.tot/PERS)} / personne</span></div>
  <p class="src">Dont ≈ ${Math.round(b.pantry)} € de produits « placard ? » : à retirer si tu les as déjà.</p></div>`).join("")
  + `<div class="card" style="grid-column:1/-1"><div class="btotal"><span><b>Les deux repas</b> · 7 personnes</span><span class="big">≈ ${Math.round(grand)} €</span><span class="pp">👥 ≈ ${eur(grand/PERS)} / personne</span></div>
- <p class="src">Le plus gros poste : les huîtres (≈ 10 € la douzaine de n°3, 140 € pour les 14 douzaines). Prix relevés : Mont d'Or AOP ≈ 9–12 € la boîte de 500 g, Roquefort ≈ 25 €/kg, crémant ≈ 6,50 € en moyenne, champagne de marque distributeur 11–15 €.</p></div>`;
+ <p class="src">Le plus gros poste : les huîtres (≈ 10 € la douzaine de n°3, 140 € pour les 14 douzaines). Prix relevés : Mont d'Or AOP ≈ 9–12 € la boîte de 500 g, Roquefort ≈ 25 €/kg, crémant ≈ 6,50 € en moyenne, champagne premier prix de l’enseigne 11–13 €.</p></div>`;
 
 // cave
 $("#caveCards").innerHTML = CAVE.map(c=>`<div class="card cave"><h3 style="color:var(--green)">${c.t}</h3><p style="margin:0;color:var(--muted)">${c.n}</p><ul>${c.l.map(([n,p])=>`<li><span>${n}</span><b>${p}</b></li>`).join("")}</ul></div>`).join("");
