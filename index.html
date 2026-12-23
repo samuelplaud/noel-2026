@@ -324,13 +324,16 @@ footer svg{width:90px;height:auto}
 /* ===================== RECETTES ===================== */
 const R = [
 {id:"aperitif", nom:"Petits trucs apéro", repas:"24", plat:"Apéro", emoji:"🥕", temps:"25 min",
- ing:[{t:"Planche",l:["Tarte fine aux oignons en carrés (voir recette)","Toasts au saumon (voir recette)","Mayonnaise maison (voir recette)","5 carottes en bâtonnets","2 bottes de radis","2 pots d'olives","1 paquet de chips ou crackers","1 sachet de cacahuètes ou noix de cajou"]}],
- steps:["Éplucher et couper les carottes en bâtonnets de 8 cm. Laver les radis en gardant un peu de fanes.","Garder les crudités au frais sous un torchon humide.","Au moment de l'apéro : la mayonnaise dans un bol au centre, crudités autour, olives et chips dans des coupelles, la tarte en carrés sur une planche."],
+ ing:[{t:"Planche",l:["Tarte fine aux oignons en carrés (voir recette)","Toasts au saumon (voir recette)","Mayonnaise maison (voir recette)","Sauce fromage blanc pour les légumes (voir recette)","1 pot de houmous","5 carottes en bâtonnets","2 bottes de radis","2 pots d'olives","1 paquet de chips ou crackers","1 sachet de cacahuètes ou noix de cajou"]}],
+ steps:["Éplucher et couper les carottes en bâtonnets de 8 cm. Laver les radis en gardant un peu de fanes.","Garder les crudités au frais sous un torchon humide.","Au moment de l'apéro : la mayonnaise, la sauce fromage blanc et le houmous dans des bols au centre, crudités autour, olives et chips dans des coupelles, la tarte en carrés sur une planche."],
  tip:"Le reste de tarte aux oignons sert pour l'apéro du 25 (5 min au four)."},
 {id:"tarte-oignons", nom:"Tarte fine aux oignons & emmental (pâte à pâté)", repas:"24", plat:"Apéro", emoji:"🧅", temps:"30 min + 8 h de repos + 1 h de four",
  ing:[{t:"Pâte à pâté (la veille)",l:["Eau : 75 g","Vinaigre blanc : 1,5 c. à soupe","Beurre doux pommade : 240 g","Sel : 10 g + ¾ c. à café","Sucre : ¾ c. à café","Jaune d'œuf : 1 gros (ou 2 petits)","Farine : 260 g","Fécule : 135 g"]},{t:"Garniture",l:["Oignons doux : 900 g (environ 6)","Emmental râpé : 450 g","Huile d'arachide : 105 g","Thym frais, sel, poivre"]}],
  steps:["<b>La veille :</b> dissoudre sucre et sel dans l'eau, le vinaigre et le jaune. Au robot (feuille), 1 min avec le beurre, puis farine + fécule 2 min sans plus. Finir à la main, filmer, <b>8 h au frigo</b>.","<b>Jour J :</b> sortir la pâte 15 min avant. Émincer finement les oignons, mélanger avec emmental, huile, thym, sel, poivre comme une salade.","Étaler la pâte finement sur une grande plaque (ou deux), répartir les oignons en laissant 2 cm de bord.","Cuire <b>1 h à 160 °C chaleur tournante</b>, à plat, jusqu'à oignons caramélisés presque bruns.","Laisser tiédir sur une grille, couper en carrés de 4 cm pour l'apéro."],
  src:"Reel France Inter (Yohan Lastre / F.-R. Gaudry), recette x1,5."},
+{id:"sauce-fb", nom:"Sauce fromage blanc, moutarde, échalote & ciboulette", repas:"24", plat:"Apéro", emoji:"🥣", temps:"10 min",
+ ing:[{t:"Pour les crudités",l:["300 g de fromage blanc (40 % ou faisselle égouttée)","1 c. à soupe de moutarde de Dijon","1 échalote","½ bouquet de ciboulette","Un trait de citron","Sel, poivre"]}],
+ steps:["Ciseler très finement l'échalote et la ciboulette.","Mélanger le fromage blanc et la moutarde, ajouter l'échalote et la ciboulette, le citron, sel, poivre.","Goûter, filmer et garder au frais au moins 30 min : l'échalote parfume la sauce."]},
 {id:"mayo", nom:"Mayonnaise maison", repas:"24", plat:"Apéro", emoji:"🥚", temps:"10 min",
  ing:[{t:"Ingrédients",l:["2 jaunes d'œufs (à température ambiante)","1 c. à soupe de moutarde de Dijon","40 cl d'huile de tournesol","1 c. à soupe de vinaigre de vin (ou jus de citron)","Sel, poivre"]}],
  steps:["Sortir les œufs 1 h avant : tout doit être à la même température.","Fouetter les jaunes avec la moutarde et une pincée de sel.","Verser l'huile en mince filet sans arrêter de fouetter (ou au batteur électrique), jusqu'à ce qu'elle soit ferme.","Ajouter le vinaigre et le poivre, goûter.","Filmer au contact et garder au frigo jusqu'au service (24 h maximum)."],
@@ -339,8 +342,8 @@ const R = [
  ing:[{t:"Pour 28 toasts (4 par personne)",l:["7 tranches de pain de mie","200 g de saumon fumé","150 g de fromage frais (type St Môret)","½ citron (zeste + jus)","½ bouquet d'aneth","Poivre"]}],
  steps:["Griller les tranches de pain de mie, retirer les croûtes, couper chaque tranche en 4 triangles.","Mélanger le fromage frais avec le zeste de citron, la moitié de l'aneth ciselé et du poivre.","Tartiner les toasts, poser une lamelle de saumon, une goutte de citron et une pluche d'aneth.","Filmer et garder au frais, au maximum 1 h 30 avant de servir (sinon le pain ramollit)."]},
 {id:"oeuf-cocotte", nom:"Œufs cocotte façon carbonara végé", repas:"24", plat:"Entrée", emoji:"🍳", temps:"15 min + 12 min de four",
- ing:[{t:"Ingrédients",l:["7 œufs extra-frais","20 cl de crème liquide entière","70 g de parmesan râpé (ou pecorino)","150 g de tofu fumé (remplace les lardons)","1 c. à soupe de sauce soja","1 noix de beurre (+ pour les ramequins)","Poivre noir concassé (généreux)","½ bouquet de ciboulette","1 baguette pour les mouillettes"]},{t:"Matériel",l:["7 ramequins","1 plat à four pour le bain-marie"]}],
- steps:["<b>L'après-midi :</b> couper le tofu fumé en petits dés, le dorer 5 à 6 min au beurre, déglacer avec la sauce soja.","Mélanger la crème, ⅔ du parmesan et beaucoup de poivre. Pas de sel : parmesan et soja salent déjà.","Beurrer les ramequins, répartir le tofu et 1 c. à soupe de crème. Garder au frais.","<b>Au moment :</b> casser 1 œuf dans chaque ramequin, napper d'1 c. à soupe de crème, parsemer le reste de parmesan.","Poser les ramequins dans le plat, verser 2 cm d'eau chaude. Four <b>180 °C, 10 à 12 min</b> : le blanc est pris, le jaune reste coulant.","Ciboulette, un tour de poivre, mouillettes grillées à côté."]},
+ ing:[{t:"Ingrédients",l:["7 œufs extra-frais","20 cl de crème liquide entière","70 g de parmesan râpé (ou pecorino)","150 g de lardons végétaux","1 noix de beurre (+ pour les ramequins)","Poivre noir concassé (généreux)","½ bouquet de ciboulette","1 baguette pour les mouillettes"]},{t:"Matériel",l:["7 ramequins","1 plat à four pour le bain-marie"]}],
+ steps:["<b>L'après-midi :</b> dorer les lardons végétaux 4 à 5 min au beurre.","Mélanger la crème, ⅔ du parmesan et beaucoup de poivre. Pas de sel : parmesan et lardons salent déjà.","Beurrer les ramequins, répartir les lardons et 1 c. à soupe de crème. Garder au frais.","<b>Au moment :</b> casser 1 œuf dans chaque ramequin, napper d'1 c. à soupe de crème, parsemer le reste de parmesan.","Poser les ramequins dans le plat, verser 2 cm d'eau chaude. Four <b>180 °C, 10 à 12 min</b> : le blanc est pris, le jaune reste coulant.","Ciboulette, un tour de poivre, mouillettes grillées à côté."]},
 {id:"vol-au-vent", nom:"Vol-au-vent aux champignons", repas:"24", plat:"Entrée", emoji:"🍄", temps:"20 min",
  ing:[{t:"Ingrédients",l:["Champignons bruns de Paris : 725 g","Oignons : 2","Gousses d'ail : 4","Crème fraîche : 35 cl","Échalotes : 2 belles","Persil frais : 1 gros bouquet","Maïzena : 2 c. à soupe rases + un peu d'eau froide","Beurre, sel, poivre","Bouchées feuilletées : 7"]}],
  steps:["Faire revenir oignon, ail et échalote émincés dans du beurre, puis ajouter les champignons émincés.","Verser la crème, saler, poivrer, ajouter le persil ciselé. Diluer la Maïzena dans l'eau froide et verser petit à petit jusqu'à sauce onctueuse.","Réchauffer les bouchées au four (180 °C, 8 min), garnir généreusement."],
@@ -349,9 +352,9 @@ const R = [
 {id:"mont-dor", nom:"Mont d'Or au four & pommes de terre grenaille", repas:"24", plat:"Plat", emoji:"🧀", temps:"10 min + 30 min de four",
  ing:[{t:"Ingrédients",l:["2 Mont d'Or (environ 500 g chacun, dans leur boîte en bois)","2 kg de pommes de terre grenaille","2 gousses d'ail","10 cl de vin blanc de Savoie (ou blanc sec)","Poivre, quelques brins de thym","1 bocal de cornichons"]}],
  steps:["Laver les grenailles, les mettre dans une casserole d'eau froide salée. Cuire 20 à 25 min après ébullition (la pointe du couteau doit entrer seule). Égoutter, garder au chaud couvert.","Préchauffer le four à 200 °C. Retirer le plastique des Mont d'Or, garder la boîte, l'entourer de papier alu (la boîte ne brûle pas).","Entailler la croûte, glisser les lamelles d'ail, verser 5 cl de vin par fromage, poivrer, un brin de thym.","Four <b>25 à 30 min</b>, jusqu'à ce que ce soit bien coulant et un peu doré.","Au centre de la table : chacun nappe ses pommes de terre à la cuillère. Cornichons à côté."]},
-{id:"salade-fromage", nom:"Salade verte", repas:"24 25", plat:"Salade", emoji:"🥗", temps:"10 min",
- ing:[{t:"Salade (par repas)",l:["1 salade (laitue le 24, frisée ou batavia le 25)","3 c. à soupe d'huile d'olive","1 c. à soupe de vinaigre de vin","1 c. à café de moutarde","Sel, poivre"]}],
- steps:["Le matin : laver la salade, l'essorer, la garder au frigo dans un torchon propre.","Vinaigrette au fond du saladier, salade par-dessus, on mélange seulement au moment de servir."]},
+{id:"salade-fromage", nom:"Salade verte (& plateau de fromages le 25)", repas:"24 25", plat:"Salade", emoji:"🥗", temps:"10 min",
+ ing:[{t:"Salade (par repas)",l:["1 salade (laitue le 24, frisée ou batavia le 25)","3 c. à soupe d'huile d'olive","1 c. à soupe de vinaigre de vin","1 c. à café de moutarde","Sel, poivre"]},{t:"Plateau du 25 (3 fromages)",l:["Comté : 250 g","Curé Nantais : 1 (≈200 g)","Sainte-Maure de Touraine : 1 bûche (≈250 g)","Baguette, un peu de beurre demi-sel"]}],
+ steps:["Le matin : laver la salade, l'essorer, la garder au frigo dans un torchon propre.","Vinaigrette au fond du saladier, salade par-dessus, on mélange seulement au moment de servir.","<b>Le 25 :</b> sortir les 3 fromages du frigo 1 h avant, les poser sur une planche du plus doux au plus fort (comté, Sainte-Maure, Curé Nantais), un couteau par fromage."]},
 {id:"tatin-echalote", nom:"Tartes tatin d'échalote individuelles, mâche & copeaux de parmesan", repas:"25", plat:"Entrée", emoji:"🥧", temps:"40 min + 25 min de four",
  ing:[{t:"Tatins",l:["800 g d'échalotes (environ 21, 3 par personne)","40 g de beurre (+ pour les ramequins)","2 c. à soupe de sucre","3 c. à soupe de vinaigre balsamique","4 brins de thym","Sel, poivre","2 pâtes feuilletées rondes"]},{t:"Salade",l:["200 g de mâche","70 g de parmesan en copeaux (à l'éplucheur)","4 c. à soupe d'huile d'olive + 1 c. à soupe de balsamique"]},{t:"Matériel",l:["Les 7 ramequins des œufs cocotte (ou un moule à muffins)"]}],
  steps:["Éplucher les échalotes, les couper en deux dans la longueur.","Dans une grande poêle, faire fondre beurre et sucre jusqu'à caramel blond. Poser les échalotes face coupée dessous, ajouter thym, sel, poivre. 10 min à feu moyen.","Déglacer au balsamique, couvrir et cuire encore 10 min jusqu'à ce qu'elles soient fondantes.","Beurrer les ramequins (un disque de papier cuisson au fond aide au démoulage). Ranger les échalotes face coupée vers le bas, napper du jus.","Découper 7 disques de pâte un peu plus grands que les ramequins (un bol de 10–11 cm), couvrir, rentrer les bords à l'intérieur, piquer. Frigo jusqu'à la cuisson.","Four <b>180 °C, 20 à 25 min</b>, jusqu'à pâte bien dorée.","Attendre 2 min, retourner sur l'assiette. Entourer de mâche assaisonnée et de copeaux de parmesan."]},
@@ -378,6 +381,9 @@ const R = [
  ing:[{t:"Ingrédients",l:["1,4 kg de pommes de terre agria","90 g de beurre","3 à 4 oignons","2 gousses d'ail","90 cl de bouillon chaud (légumes)","Sel, poivre"]}],
  steps:["Préchauffer le four à 180 °C.","Éplucher les pommes de terre et les couper en rondelles d'environ 3 mm. Émincer les oignons et l'ail.","Faire suer les oignons 5 min dans une partie du beurre, sans coloration.","Dans le plat, monter les couches : pommes de terre, sel, poivre, oignon, noisettes de beurre, un peu de bouillon. Recommencer et finir par des pommes de terre avec un peu de beurre.","Verser le reste du bouillon chaud jusqu'au niveau des pommes de terre, sans les recouvrir.","Cuire environ 1 h, couvert au début, puis découvert pendant les 30 dernières minutes, jusqu'à ce qu'elles soient fondantes et dorées. Plat bien rempli : 10 à 15 min de plus, vérifier au couteau.","Laisser reposer 5 min avant de servir. Elles se gardent très bien au chaud sous du papier alu."],
  src:"Instagram simonauscher, base 4 personnes x1,75."},
+{id:"sables", nom:"Sablés de Noël", repas:"24 25", plat:"Douceur", emoji:"🍪", temps:"20 min + 30 min de frigo + 12 min de four",
+ ing:[{t:"Pour ≈40 sablés",l:["250 g de farine","125 g de beurre demi-sel mou (pas de sel à ajouter)","100 g de cassonade","1 œuf","1 c. à café de cannelle moulue (facultatif)"]},{t:"Matériel",l:["Emporte-pièces (étoile, sapin) ou un verre","Papier cuisson, rouleau"]}],
+ steps:["Travailler le beurre mou avec la cassonade jusqu'à ce que ce soit crémeux.","Ajouter l'œuf, puis la farine et la cannelle. Mélanger juste assez pour faire une boule.","Filmer, <b>30 min au frigo</b>.","Étaler à 4 mm entre deux papiers cuisson, découper à l'emporte-pièce.","Four <b>180 °C, 10 à 12 min</b> : les bords dorent à peine.","Refroidir sur une grille. Ils se gardent une semaine en boîte métal."]},
 {id:"deco", nom:"Déco de table", repas:"24 25", plat:"Déco", emoji:"🕯️", temps:"1 h + 2 h 30 de séchage",
  ing:[{t:"Matériel",l:["1 chemin de table kraft ou lin","14 serviettes papier (ou 7 en tissu)","12 bougies chauffe-plat + 4 photophores (ou verres, bocaux)","1 guirlande LED à piles (2–3 m)","Branches de sapin ou d'eucalyptus","10 pommes de pin","2 oranges (à sécher)","7 étiquettes kraft + ficelle","7 bâtons de cannelle","1 sachet de papillotes"]}],
  steps:["<b>Oranges séchées :</b> rondelles de 5 mm, sur papier cuisson, four 100 °C pendant 2 h 30, en les retournant à mi-temps.","Poser le chemin de table au centre, coucher les branches dessus, glisser la guirlande LED entre elles.","Répartir pommes de pin, oranges séchées et photophores le long du chemin.","À chaque place : serviette pliée en sapin, un bâton de cannelle noué à l'étiquette au prénom par la ficelle, une papillote sur l'assiette.","<b>Serviette sapin :</b> plier en 4, pointe ouverte vers le haut ; replier chaque couche en triangle en la décalant de 1 cm ; retourner, rabattre les côtés, retourner : on voit les étages du sapin.","<b>Le 25 midi :</b> même table, serviettes neuves ; en plein jour, garder seulement les photophores."],
@@ -388,8 +394,9 @@ const RID = Object.fromEntries(R.map(r=>[r.id,r]));
 /* ===================== MENUS ===================== */
 const MENUS = [
  {when:"Mercredi 24 décembre · soir", titre:"Le réveillon", items:[
-  ["Apéro","aperitif","Petits trucs apéro : carottes et radis, olives, carrés de tarte aux oignons"],
+  ["Apéro","aperitif","Petits trucs apéro : carottes et radis, olives, houmous, carrés de tarte aux oignons"],
   ["Apéro","mayo","Mayonnaise maison"],
+  ["Apéro","sauce-fb","Sauce fromage blanc, moutarde, échalote & ciboulette"],
   ["Apéro","toasts-saumon","Toasts au saumon"],
   ["Apéro","tarte-oignons","Tarte fine aux oignons (pâte à pâté)"],
   ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
@@ -399,15 +406,17 @@ const MENUS = [
   ["Plat","feuillete-saumon","Feuilleté au saumon"],
   ["Plat","tourte","Tourte feuilletée aux légumes"],
   ["Salade","salade-fromage","Salade verte (le Mont d'Or tient lieu de fromage)"],
+  ["Douceur","sables","Sablés de Noël & clémentines"],
   ["Boisson","","🥂 Champagne à l'apéro, vin blanc de Savoie, vin rouge"]]},
  {when:"Jeudi 25 décembre · midi", titre:"Le déjeuner de Noël", items:[
-  ["Apéro","","🥂 Champagne (la bouteille de la sauce) & reste de tarte aux oignons"],
+  ["Apéro","","🥂 Prosecco, reste du champagne de la sauce & reste de tarte aux oignons"],
   ["Entrée","huitres","Huîtres & vinaigre à l'échalote"],
   ["Entrée","tatin-echalote","Tatin d'échalote individuelle, mâche & copeaux de parmesan"],
   ["Plat","saumon-champagne","Saumon au champagne"],
   ["Plat","boulangeres","Pommes boulangères"],
   ["Plat","haricots","Poêlée de haricots, ail & persil"],
-  ["Salade","salade-fromage","Salade verte"],
+  ["Salade","salade-fromage","Salade verte & plateau de 3 fromages (comté, Curé Nantais, Sainte-Maure)"],
+  ["Douceur","sables","Sablés de Noël & clémentines"],
   ["Boisson","","Vin blanc sec, vin rouge"]]}
 ];
 
@@ -421,6 +430,7 @@ const DAYS = [
   {t:"Matin", h:"Courses du frais", p:"Fruits et légumes, crèmerie, Mont d'Or, poisson.", rec:[["#courses","🛒 liste de courses"]]},
   {t:"15:00", h:"Oranges séchées pour la déco", p:"Rondelles au four à 100 °C, 2 h 30. Elles sèchent pendant que tu fais autre chose.", rec:["deco"], tags:["oven","wait"]},
   {t:"18:00", h:"Pâte à pâté", p:"15 min de travail, puis <b>8 h minimum au frigo</b>. C'est pour ça qu'elle se fait la veille.", rec:["tarte-oignons"], tags:["wait"], cls:"wait"},
+  {t:"19:00", h:"🍪 Sablés de Noël", p:"Pâte 10 min, 30 min au frigo, découpe, 12 min à 180 °C. Ils se gardent en boîte pour le 24 et le 25.", rec:["sables"], tags:["oven","wait"]},
   {t:"19:30", h:"Préparer le matériel", p:"Sortir les 7 ramequins, les plaques, le grand plat à gratin, le plat pour le saumon. Champagne du 24 au frigo."}
  ]},
  {d:"Mercredi 24 décembre", sub:"Réveillon · apéro à 19 h 30", who:"lui", steps:[
@@ -434,21 +444,22 @@ const DAYS = [
   {t:"16:30", h:"Sortir les œufs et la pâte", p:"Les œufs (mayo + cocottes) à température ambiante. La pâte à pâté 15 min avant de l'étaler."},
   {t:"17:00", h:"Tarte aux oignons : garnir et étaler", p:"Oignons émincés finement, mélangés à l'emmental, l'huile et le thym. Étaler la pâte, garnir.", rec:["tarte-oignons"]},
   {t:"17:30", h:"Tarte au four : 1 h à 160 °C chaleur tournante", p:"Pendant cette heure, tu fais les 3 étapes suivantes.", rec:["tarte-oignons"], tags:["oven","wait"], cls:"wait"},
-  {t:"17:35", h:"Mayonnaise + crudités", p:"10 min de mayo, puis les bâtonnets. Tout au frais.", rec:["mayo","aperitif"]},
-  {t:"18:00", h:"Base des œufs cocotte", p:"Tofu fumé doré, crème-parmesan-poivre, ramequins garnis (sans les œufs). Au frais.", rec:["oeuf-cocotte"]},
+  {t:"17:35", h:"Mayonnaise, sauce fromage blanc + crudités", p:"10 min de mayo, 10 min de sauce fromage blanc, puis les bâtonnets. Tout au frais.", rec:["mayo","sauce-fb","aperitif"]},
+  {t:"18:00", h:"Base des œufs cocotte", p:"Lardons végétaux dorés, crème-parmesan-poivre, ramequins garnis (sans les œufs). Au frais.", rec:["oeuf-cocotte"]},
   {t:"18:15", h:"Garniture des vol-au-vent", p:"20 min. On la laisse dans la casserole, on la réchauffera.", rec:["vol-au-vent"]},
   {t:"18:30", h:"Sortir la tarte", p:"Tiédir sur une grille, puis couper en carrés. Remettre le four à 180 °C.", rec:["tarte-oignons"]},
   {t:"18:40", h:"Tourte au four : 180 °C, 30–35 min", p:"Jaune d'œuf, cheminée. À la sortie (~19 h 15), alu dessus : elle sera réchauffée avant le plat.", rec:["tourte"], tags:["oven","wait"], cls:"wait"},
   {t:"18:45", h:"Toasts au saumon", p:"20 min, filmés au frigo.", rec:["toasts-saumon"]},
   {t:"19:10", h:"Tout prêt pour le plat", p:"Mont d'Or emballés d'alu avec ail et vin. Grenailles lavées dans la casserole d'eau froide salée. Baguette coupée en mouillettes.", rec:["mont-dor"]},
-  {t:"19:30", h:"🥂 Apéro !", p:"Champagne, carrés de tarte, toasts, crudités-mayo, olives.", rec:["aperitif"], cls:"party"},
+  {t:"19:30", h:"🥂 Apéro !", p:"Champagne, carrés de tarte, toasts, crudités avec mayo, sauce fromage blanc et houmous, olives.", rec:["aperitif"], cls:"party"},
   {t:"19:45", h:"🦪 Ouvrir les huîtres (1 douzaine)", p:"~10 min, pendant l'apéro. Vider la première eau, caler sur gros sel ou glace, au frais.", rec:["huitres"]},
   {t:"20:00", h:"Lancer les entrées", p:"Casser les œufs dans les ramequins, bain-marie 10–12 min à 180 °C. Bouchées 8 min sur l'autre grille. Réchauffer la garniture à feu doux. Allumer le feu sous les grenailles.", rec:["oeuf-cocotte","vol-au-vent","mont-dor"], tags:["oven"]},
   {t:"20:15", h:"🍽️ Entrées servies", p:"Huîtres, œufs cocotte + mouillettes, vol-au-vent.", cls:"party"},
   {t:"20:20", h:"Mont d'Or + feuilleté au four", p:"Four à 200 °C : Mont d'Or 25 à 30 min, feuilleté au saumon 30 min (dorer au jaune juste avant). À 20 h 40, glisser la tourte 10 min pour la réchauffer. Les grenailles finissent de cuire.", rec:["mont-dor","feuillete-saumon","tourte"], tags:["oven","wait"], cls:"wait"},
   {t:"20:50", h:"🧀 Plat servi", p:"Mont d'Or & grenailles avec les cornichons, feuilleté au saumon, tourte aux légumes.", cls:"party"},
   {t:"21:30", h:"🥗 Salade verte", rec:["salade-fromage"], cls:"party"},
-  {t:"Avant de dormir", h:"Préparer demain", p:"Champagne du 25 et vin blanc au frigo. Laver les 7 ramequins (pour les tatins)."}
+  {t:"22:00", h:"🍪 Sablés & clémentines", rec:["sables"], cls:"party"},
+  {t:"Avant de dormir", h:"Préparer demain", p:"Champagne et prosecco du 25, vin blanc au frigo. Laver les 7 ramequins (pour les tatins)."}
  ]},
  {d:"Jeudi 25 décembre", sub:"Déjeuner · apéro à 12 h 30 · presque tout à 180 °C", who:"both", steps:[
   {t:"10:00", h:"Tatins d'échalote", p:"Éplucher, caraméliser 20 min, ranger dans les ramequins, couvrir de pâte. Au frigo jusqu'à la cuisson.", rec:["tatin-echalote"]},
@@ -457,13 +468,15 @@ const DAYS = [
   {t:"11:30", h:"Boulangères au four : 180 °C, ~1 h 15", p:"Couvert d'alu au début, découvert les 30 dernières minutes.", rec:["boulangeres"], tags:["oven","wait"], cls:"wait"},
   {t:"11:45", h:"Petites préparations", p:"Base de la sauce champagne (réduction), copeaux de parmesan, vinaigrette balsamique, aneth ciselé.", rec:["saumon-champagne","tatin-echalote"]},
   {t:"12:15", h:"Tarte aux oignons de l'apéro", p:"Glisser le reste de tarte 5 min au four, à côté des boulangères.", rec:["tarte-oignons"], tags:["oven"]},
-  {t:"12:30", h:"🥂 Apéro au champagne", p:"Reste de tarte aux oignons, olives.", cls:"party"},
+  {t:"12:30", h:"🥂 Apéro prosecco & champagne", p:"Reste de tarte aux oignons, olives.", cls:"party"},
   {t:"12:35", h:"Tatins au four : 180 °C, 20–25 min", p:"Boulangères : vérifier au couteau, les sortir et couvrir quand elles sont cuites (~12 h 45). Sortir le saumon du frigo.", rec:["tatin-echalote","boulangeres","saumon-champagne"], tags:["oven"]},
   {t:"12:35", h:"🦪 Ouvrir les huîtres (1 douzaine)", p:"~10 min, pendant l'apéro. Vider la première eau, caler sur gros sel ou glace.", rec:["huitres"]},
   {t:"13:00", h:"🥧 Entrées servies", p:"Huîtres avec citron, vinaigre à l'échalote et pain de seigle beurré. Tatins retournés sur la mâche, copeaux de parmesan.", rec:["tatin-echalote"], cls:"party"},
   {t:"13:20", h:"Le coup de feu du plat", p:"Saumon au four 12–15 min ; les boulangères réchauffent 10 min à côté. Finir la sauce champagne. Poêler les haricots ail-persil.", rec:["saumon-champagne","haricots","boulangeres"], tags:["oven"]},
+  {t:"13:30", h:"🧀 Sortir les 3 fromages du frigo", p:"Ils prennent 1 h pour être à température. Sur une planche, sous une cloche ou un torchon.", rec:["salade-fromage"]},
   {t:"13:35", h:"🍾 Plat servi", p:"Saumon sauce champagne, pommes boulangères, haricots.", cls:"party"},
-  {t:"14:30", h:"🥗 Salade verte", rec:["salade-fromage"], cls:"party"}
+  {t:"14:30", h:"🥗 Salade verte & plateau de fromages", rec:["salade-fromage"], cls:"party"},
+  {t:"15:00", h:"🍪 Sablés & clémentines", rec:["sables"], cls:"party"}
  ]}
 ];
 
@@ -473,7 +486,7 @@ const SHOP = [
  {r:"🥬 Fruits & légumes", l:[
   ["Oignons doux (type Cévennes)","900 g (≈6)","tarte aux oignons",0,3.20,1],
   ["Oignons jaunes","7 (≈900 g)","vol-au-vent 2, tourte 1, boulangères 4",0,1.60,.5],
-  ["Échalotes","1,2 kg (≈29)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1",0,6.00,.15],
+  ["Échalotes","1,25 kg (≈30)","tatins 21, saumon 3, vol-au-vent 2, vinaigre huîtres 2, feuilleté 1, sauce fromage blanc 1",0,6.20,.17],
   ["Ail","2 têtes (18 gousses)","vol-au-vent, Mont d'Or, tourte, boulangères, haricots",0,1.60,.6],
   ["Champignons de Paris bruns","1,25 kg","vol-au-vent 725 g, tourte 500 g",0,7.50,1],
   ["Butternut","1 grosse (≈1 kg)","tourte",0,2.50,1],
@@ -489,24 +502,28 @@ const SHOP = [
   ["Persil plat","2 gros bouquets","vol-au-vent, haricots",0,2.00,.5],
   ["Thym frais","2 bottes","tarte, tourte, tatins, Mont d'Or",0,2.00,.8],
   ["Aneth","2 bouquets","toasts, feuilleté, saumon",0,2.00,.67],
-  ["Ciboulette","1 bouquet","œufs cocotte",0,1.00,1],
+  ["Ciboulette","2 bouquets","œufs cocotte, sauce fromage blanc",0,2.00,1],
+  ["Clémentines","1,5 kg","dessert et goûter, 24 et 25",0,4.00,.5],
   ["Oranges","2","déco (oranges séchées)",0,0,.5]
  ]},
  {r:"🧈 Crèmerie, œufs & frais", l:[
-  ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune + marge",0,6.90,1],
-  ["Beurre doux","750 g (3 plaquettes)","pâte 240 g, boulangères 90 g, + toutes les cuissons",0,7.80,.65],
-  ["Beurre demi-sel","250 g","pain de seigle des huîtres",0,2.70,.5],
+  ["Œufs","18 (3 boîtes de 6)","œufs cocotte 7, mayo 2 jaunes, pâte 1, tourte 1, feuilleté 1 jaune, sablés 1 + marge",0,6.90,1],
+  ["Beurre demi-sel","750 g (3 plaquettes)","pain de seigle des huîtres, plateau, boulangères 90 g, sablés 125 g, + toutes les cuissons",0,8.10,.5],
+  ["Beurre doux","250 g (1 plaquette)","pâte à pâté 240 g",0,2.60,1],
   ["Crème liquide entière","70 cl","œufs cocotte 20 cl, saumon 30 cl, tourte 12 cl",0,2.80,.5],
   ["Crème fraîche épaisse","40 cl","vol-au-vent (35 cl)",0,2.20,1],
   ["Fromage frais (type St Môret)","300 g","toasts 150 g, feuilleté 150 g",0,4.40,1],
+  ["Fromage blanc (40 %)","300 g","sauce pour les crudités",0,1.80,1],
   ["Emmental râpé","450 g","tarte aux oignons",0,4.50,1],
   ["Parmesan en bloc","200 g","œufs cocotte 70 g, tourte 35 g, copeaux 70 g",0,5.50,.6],
-  ["Tofu fumé","150 g","œufs cocotte (remplace les lardons)",0,2.50,1],
+  ["Lardons végétaux","150 g","œufs cocotte",0,3.00,1],
   ["Pâtes feuilletées","1 (de secours)","les 6 sont déjà commandées : 1 de plus au cas où",0,1.80,.5]
  ]},
  {r:"🧀 Fromages", l:[
   ["Mont d'Or","2 × ~500 g","plat du 24",0,21.00,1],
-  ["Comté","100 g","tourte (50 g)",0,2.00,1]
+  ["Comté","300 g","tourte 50 g, plateau du 25 250 g",0,6.60,.17],
+  ["Curé Nantais","1 (≈200 g)","plateau du 25",0,5.50,0],
+  ["Sainte-Maure de Touraine","1 bûche (≈250 g)","plateau du 25",0,6.50,0]
  ]},
  {r:"🐟 Poisson", l:[
   ["Huîtres creuses n°3","2 douzaines (1 par repas)","à récupérer le 24 à 11 h 30 (à réserver)",0,20.00,.5],
@@ -522,7 +539,7 @@ const SHOP = [
  ]},
  {r:"🥫 Épicerie", l:[
   ["Châtaignes cuites (bocal ou sous vide)","200 g","tourte",0,3.50,1],
-  ["Farine","300 g","pâte 260 g",1,1.00,1],
+  ["Farine","600 g (1 paquet de 1 kg)","pâte 260 g, sablés 250 g",1,1.00,.5],
   ["Fécule de maïs (Maïzena)","1 boîte","pâte 135 g, vol-au-vent",0,2.00,1],
   ["Sucre","un peu","pâte, tatins",1,1.20,.5],
   ["Sel fin, gros sel, poivre noir","—","partout",1,3.00,.5],
@@ -534,15 +551,23 @@ const SHOP = [
   ["Vinaigre balsamique","5 c. à soupe","tatins, vinaigrette",1,2.50,0],
   ["Moutarde de Dijon","1 pot","mayo, vinaigrettes",1,1.80,.6],
   ["Moutarde à l'ancienne","1 c. à soupe bombée","tourte",1,1.80,1],
-  ["Sauce soja","1 c. à soupe","œufs cocotte",1,2.00,1],
-  ["Bouillon de légumes","2 cubes (90 cl)","boulangères",1,1.50,0],
+    ["Bouillon de légumes","2 cubes (90 cl)","boulangères",1,1.50,0],
   ["Cornichons","1 bocal","Mont d'Or",0,2.20,1],
+  ["Houmous","1 pot (≈200 g)","apéro du 24",0,2.20,1],
+  ["Cassonade","1 paquet (500 g)","sablés 100 g, petit-déj",0,2.00,.5],
+  ["Cannelle moulue","1 c. à café (facultatif)","sablés",1,1.50,.5],
   ["Olives","2 pots","apéros",0,4.60,.5],
   ["Chips ou crackers","2 paquets","apéro",0,3.60,.5],
   ["Cacahuètes ou noix de cajou","1 sachet","apéro",0,2.50,1],
-  ["Papier alu, film, papier cuisson","—","Mont d'Or, tatins, restes",1,0,.5]
+  ["Papier alu, film, papier cuisson","—","Mont d'Or, tatins, sablés, restes",1,0,.5]
+ ]},
+ {r:"🥐 Petit-déj & goûter", l:[
+  ["Brioche","1","petit-déj / goûter",0,2.80,.5],
+  ["Nutella","1 pot","petit-déj / goûter",0,3.90,.5],
+  ["Lait","2 bouteilles","petit-déj, café",0,2.40,.5]
  ]},
  {r:"🍾 Boissons", l:[
+  ["Prosecco","1 bouteille","apéro du 25, avec le reste du champagne (voir la cave)",0,6.00,0],
   ["Champagne brut","2 bouteilles","1 apéro du 24 · 1 le 25 : 30 cl pour la sauce, le reste à l'apéro (voir la cave)",0,24.00,.5],
   ["Vin blanc de Savoie (ou Mâcon)","2 bouteilles","avec le Mont d'Or (+10 cl dans le plat) · appellations : voir la cave",0,16.00,1],
   ["Vin blanc sec (Muscadet ou Chablis)","3 bouteilles","huîtres du 24 + huîtres et saumon du 25 · appellations : voir la cave",0,15.00,1/3],
@@ -565,11 +590,18 @@ const SHOP = [
   ["Étiquettes kraft + ficelle","7","porte-noms",0,0,.5],
   ["Bâtons de cannelle","7","porte-noms",0,0,.5],
   ["Papillotes","1 sachet","1 par assiette",0,0,.5]
+ ]},
+ {r:"🏠 Maison (hors budget)", l:[
+  ["Pellets (granulés de bois)","1 sac (à ajuster)","poêle",0,0,.5]
  ]}
 ];
 
 /* ===================== CAVE (toutes < 15 € la bouteille) ===================== */
 const CAVE = [
+ {t:"🥂 Prosecco · 1 bouteille · visé 6 €", n:"Pour l'apéro du 25, avec ce qui reste du champagne après la sauce.", l:[
+  ["Prosecco DOC extra dry (le plus courant)","5–7 €"],
+  ["Prosecco DOC brut (plus sec)","5–7 €"],
+  ["Prosecco Treviso DOC","6–8 €"]]},
  {t:"🥂 Champagne · 2 bouteilles · visé 12 €", n:"1 pour l'apéro du 24. 1 pour le 25 : 30 cl dans la sauce du saumon, le reste (≈4 coupes) à l'apéro.", l:[
   ["Champagne brut, premier prix de l'enseigne (Lidl, Leclerc, Intermarché, U…)","11–13 €"],
   ["Champagne demi-sec, premier prix de l'enseigne (plus doux)","11–13 €"],
@@ -659,7 +691,7 @@ $("#budgetCards").innerHTML = BUD.map(b=>`<div class="card"><h3 style="color:var
  <div class="btotal"><span class="big">≈ ${Math.round(b.tot)} €</span><span class="pp">👥 ≈ ${eur(b.tot/PERS)} / personne</span></div>
  <p class="src">Dont ≈ ${Math.round(b.pantry)} € de produits « placard ? » : à retirer si tu les as déjà.</p></div>`).join("")
  + `<div class="card" style="grid-column:1/-1"><div class="btotal"><span><b>Les deux repas</b> · 7 personnes</span><span class="big">≈ ${Math.round(grand)} €</span><span class="pp">👥 ≈ ${eur(grand/PERS)} / personne</span></div>
- <p class="src">Non comptés : la déco, l'eau plate, le papier alu/cuisson, le café-thé-tisane et les pâtes feuilletées déjà commandées. Prix relevés : huîtres n°3 ≈ 10 € la douzaine, Mont d'Or AOP ≈ 9–12 € la boîte de 500 g, crémant ≈ 6,50 € en moyenne, champagne premier prix de l’enseigne 11–13 €.</p></div>`;
+ <p class="src">Non comptés : la déco, les pellets, l'eau plate, le papier alu/cuisson, le café-thé-tisane et les pâtes feuilletées déjà commandées. Prix relevés : huîtres n°3 ≈ 10 € la douzaine, Mont d'Or AOP ≈ 9–12 € la boîte de 500 g, crémant ≈ 6,50 € en moyenne, champagne premier prix de l’enseigne 11–13 €.</p></div>`;
 
 // cave
 $("#caveCards").innerHTML = CAVE.map(c=>`<div class="card cave"><h3 style="color:var(--green)">${c.t}</h3><p style="margin:0;color:var(--muted)">${c.n}</p><ul>${c.l.map(([n,p])=>`<li><span>${n}</span><b>${p}</b></li>`).join("")}</ul></div>`).join("");
@@ -689,7 +721,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pull(); 
 const MF = [
  ["Avant","Courses","2026-12-22T10:00"],["","Pâte","2026-12-23T18:00"],["","Farce","2026-12-24T11:00"],["","Huîtres","2026-12-24T11:30"],["","Table","2026-12-24T14:00"],["","Tarte","2026-12-24T17:00"],
  ["🌙 24 soir","Apéro","2026-12-24T19:30"],["","Entrées","2026-12-24T20:15"],["","Plat","2026-12-24T20:50"],["","Salade","2026-12-24T21:30"],
- ["☀️ 25 midi","Cuisine","2026-12-25T10:00"],["","Apéro","2026-12-25T12:30"],["","Entrée","2026-12-25T13:00"],["","Plat","2026-12-25T13:35"],["","Salade","2026-12-25T14:30"]
+ ["☀️ 25 midi","Cuisine","2026-12-25T10:00"],["","Apéro","2026-12-25T12:30"],["","Entrée","2026-12-25T13:00"],["","Plat","2026-12-25T13:35"],["","Fromages","2026-12-25T14:30"]
 ].map(([g,l,t])=>({g,l,t:new Date(t+":00+01:00")}));
 const fmt = d => d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h");
 const day = d => d.toLocaleDateString("fr-FR",{day:"numeric",timeZone:"Europe/Paris"});
